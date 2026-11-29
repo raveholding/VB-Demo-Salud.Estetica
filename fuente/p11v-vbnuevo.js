@@ -33,6 +33,8 @@ tr.ac-first td{border-top:2px solid var(--line)}tr.ac-tit td{font-weight:700;bac
 #side a[data-ux] .qs-e{display:inline-grid;place-items:center;flex:none;width:1.7rem;font-size:1.15rem;line-height:1}
 #side a.ux-pos-btn .qs-e{font-size:1.25rem}
 #side .ux-sec{letter-spacing:.3px}
+#top .bcr-top select{max-width:180px;text-overflow:ellipsis}
+@media(min-width:901px) and (max-width:2100px){#top #devtag{display:none}#top .ux-search{max-width:220px}}
 @media(max-width:600px){#qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#qa-grid button{min-width:0;padding:.7rem .6rem;gap:.5rem;font-size:1rem}#qa-grid button>span:last-child{min-width:0;overflow-wrap:anywhere}#qa-grid button.pri{grid-column:1/-1;min-height:80px;font-size:1.2rem}}
 @media(max-width:900px){#vb-tab button{min-height:56px}#view{padding-bottom:6.5rem!important}#top a[href="#menu"]{display:none!important}#top{overflow-x:auto;scrollbar-width:none}#top::-webkit-scrollbar{display:none}}`;
 {const st=document.createElement('style');st.id='vbn-css';st.textContent=VBN_CSS;document.head.appendChild(st);}
