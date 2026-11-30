@@ -1,24 +1,11 @@
 /* ===== V27.45 · Estética Vincular Business en Spa y Consultorio (capa de presentación sobre el motor de turnos) =====
-   · Barra lateral en 9 secciones claras con íconos de color: Resumen · Agenda y turnos · Ventas y caja · Clientes (Pacientes) ·
-     Servicios y stock · Finanzas · Equipo · Turnero y web · Sistema. Sin duplicados.
-   · «¿Qué querés hacer?» arriba del Resumen con botones grandes (Vender, Nuevo turno, Hoy, Agenda, Caja, Fichas, Club, Finanzas).
-   · Finanzas habilitado (módulo de Almacén RAVE V27.45) con datos de ejemplo del local: cuentas, compromisos y movimientos.
+   · Barra lateral en secciones claras con íconos de color: Resumen · Agenda y turnos · Ventas y caja · Clientes (Pacientes) ·
+     Servicios y stock · Equipo · Turnero y web · Sistema. Sin duplicados.
+   · «¿Qué querés hacer?» arriba del Resumen con botones grandes (Vender, Nuevo turno, Hoy, Agenda, Caja, Fichas, Club).
    · Cajas cerradas: un corte Z sellado por día y por sucursal con los datos de ejemplo.
    · Si hoy el local está cerrado (domingo), la agenda abre en el próximo día hábil.
    Sólo presentación y datos de ejemplo: no cambia permisos ni cómo se cobra. */
-const VBN_CSS=`.f2-day{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem}.f2-q{position:fixed;right:1rem;bottom:1rem;z-index:30;border-radius:999px;min-height:52px;padding:0 1.1rem;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-@media print{.f2-q{display:none}}
-:root{--fin-in:#2e9e5b;--fin-out:#d9604c}html[data-theme=dark]{--fin-in:#4cc27f;--fin-out:#ff8a73}
-.fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem;margin-bottom:1rem}
-.fin-k{gap:.2rem}.fin-k span{font-size:.85rem;color:var(--mut);font-weight:600}.fin-k b{font-size:1.45rem;font-variant-numeric:tabular-nums}.fin-k small{color:var(--mut);font-size:.8rem}.fin-k.neg b{color:var(--red)}
-.fin-chart{width:100%;height:auto;max-height:300px;display:block}.fin-leg{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center}
-.fin-sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:.25rem}.fin-sw.ln{height:3px;background:var(--ink)}
-.fin-a{margin:.3rem 0;padding:.45rem .7rem;border-radius:8px}.fin-a.red{background:var(--redbg);color:var(--red);font-weight:600}.fin-a.amb{background:var(--warnbg)}.fin-a.ok{background:var(--okbg);color:var(--ok);font-weight:600}
-tr.fin-neg td{color:var(--red)}tr.fin-pend td{opacity:.75}
-.fin-ans{white-space:pre-wrap;font:inherit;margin:.6rem 0 0;min-height:1.2em}
-.fin-bk{margin-bottom:.4rem}
-tr.ac-first td{border-top:2px solid var(--line)}tr.ac-tit td{font-weight:700;background:var(--bg2,transparent)}tr.ac-tot td{border-top:2px solid var(--ink)}
-
+const VBN_CSS=`
 #qa-box{margin:0 0 1rem}
 #qa-box h2{font-size:1.05rem;margin:0 0 .6rem}
 #qa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:.7rem}
@@ -39,13 +26,13 @@ tr.ac-first td{border-top:2px solid var(--line)}tr.ac-tit td{font-weight:700;bac
 @media(max-width:900px){#vb-tab button{min-height:56px}#view{padding-bottom:6.5rem!important}#top a[href="#menu"]{display:none!important}#top{overflow-x:auto;scrollbar-width:none}#top::-webkit-scrollbar{display:none}}`;
 {const st=document.createElement('style');st.id='vbn-css';st.textContent=VBN_CSS;document.head.appendChild(st);}
 const VBN_MED=!!window.VB_MED;
-const VBN_SEC=['Resumen','Agenda y turnos','Ventas y caja','Clientes','Servicios y stock','Finanzas','Equipo','Menú y web','Sistema','Otros'];
+const VBN_SEC=['Resumen','Agenda y turnos','Ventas y caja','Clientes','Servicios y stock','Equipo','Menú y web','Sistema','Otros'];
 const VBN_OF={inicio:'Resumen',centro:'Resumen',mddash:'Resumen',
  bchoy:'Agenda y turnos',bcagenda:'Agenda y turnos',bcdia:'Agenda y turnos',mdsala:'Agenda y turnos',bccrm:'Agenda y turnos',bcmis:'Agenda y turnos',
  caja:'Ventas y caja',cajasx:'Ventas y caja',arqueo:'Ventas y caja',cierres:'Ventas y caja',presup:'Ventas y caja',mdplan:'Ventas y caja',bcgift:'Ventas y caja',pedidos:'Ventas y caja',
  bcficha:'Clientes',mdhce:'Clientes',clientes:'Clientes',fidel:'Clientes',fidplus:'Clientes',monedero:'Clientes',cupones:'Clientes',crm:'Clientes',bcmkt:'Clientes',push:'Clientes',botwa:'Clientes',
  bcins:'Servicios y stock',bcstock:'Servicios y stock',inventario:'Servicios y stock',mermas:'Servicios y stock',proveedores:'Servicios y stock',precios:'Servicios y stock',etiquetas:'Servicios y stock',
- finanzas:'Finanzas',contable:'Finanzas',mdcob:'Finanzas',
+ mdcob:'Ventas y caja',
  bcbarb:'Equipo',bcrank:'Equipo',mdliq:'Equipo',personal:'Equipo',rrhh:'Equipo',portal:'Equipo',tareas:'Equipo',seguridad:'Equipo',
  menuadmin:'Menú y web',legal:'Menú y web',
  config:'Sistema',modulos:'Sistema',roles:'Sistema',auditoria:'Sistema',integ:'Sistema',impex:'Sistema',dispositivos:'Sistema',nube:'Sistema',copias:'Sistema'};
@@ -76,7 +63,6 @@ function vbnQA(){const s=typeof openSess==='function'?openSess():null;const V=k=
  if(V('caja'))L.push(s?['caja','💵','Caja abierta','Ingresos, egresos y ventas']:['caja','💵','Abrir caja','Con el efectivo inicial','warn']);
  if(V('mdhce'))L.push(['mdhce','🩺','Historias clínicas','Evoluciones y recetas']);else if(V('bcficha'))L.push(['bcficha','🗂️','Fichas',pac?'Pacientes y consentimientos':'Clientes y consentimientos']);
  if(V('clientes'))L.push(['clientes','⭐',pac?'Pacientes':'Club de clientes',pac?'Datos y cobertura':'Sellos, gift cards y cupones']);
- if(V('finanzas'))L.push(['finanzas','💰','Finanzas','Cuánto entra y cuánto sale']);
  return L;}
 function vbnPaint(){if(curScreen!=='inicio')return;const v=$('#view');if(!v||$('#qa-box',v))return;const L=vbnQA();if(!L.length)return;
  const b=document.createElement('section');b.id='qa-box';b.setAttribute('aria-label','Accesos rápidos');
@@ -86,27 +72,10 @@ function vbnPaint(){if(curScreen!=='inicio')return;const v=$('#view');if(!v||$('
   if(id==='_turno'){go('bcagenda');setTimeout(()=>{try{A.bcNuevo();}catch(er){}},150);return;}go(id);});}
 /* si hoy el local está cerrado (domingo) la agenda abre en el próximo día hábil */
 function vbnDay(){try{if(typeof BCU!=='object'||BCU.agDay||BCU._vbn)return;BCU._vbn=1;const td=dkey(now());if(new Date(td+'T12:00:00').getDay()===0)BCU.agDay=addDays(td,1);}catch(e){}}
-/* Finanzas con datos de ejemplo del local de turnos */
-function vbnFinSeed(){try{if(IS_CLIENT||typeof finCfg!=='function'||!S||!S.cfg||S.cfg.vbnFin)return;const c=finCfg();finInit();const D=864e5,t=Date.now();
- if(!c.bancos.length)c.bancos=[{id:'vb-b1',name:'Banco Macro · cuenta corriente',saldo:485000000,fecha:dkey(t-D)},{id:'vb-b2',name:'Mercado Pago',saldo:64000000,fecha:dkey(t)}];
- Object.assign(c,{est:true,umbral:c.umbral||50000000,plazos:Object.assign({debito:1,credito:10,qr:0,modo:1,transferencia:0},c.plazos||{})});
- if(!S.finCmp.length)S.finCmp=[{id:'vb-c1',name:'Alquiler de los locales',amount:120000000,freq:'mensual',next:dkey(t+9*D),budget:120000000,ex:true},
-  {id:'vb-c2',name:VBN_MED?'Honorarios y sueldos del equipo':'Sueldos y comisiones del equipo',amount:260000000,freq:'mensual',next:dkey(t+12*D),budget:260000000,ex:true},
-  {id:'vb-c3',name:VBN_MED?'Insumos médicos y descartables':'Insumos y productos de cabina',amount:45000000,freq:'mensual',next:dkey(t+12*D),budget:50000000,ex:true},
-  {id:'vb-c4',name:'Luz, gas e internet',amount:18000000,freq:'mensual',next:dkey(t+4*D),budget:16000000,ex:true},
-  {id:'vb-c5',name:'Honorarios del contador',amount:12000000,freq:'mensual',next:dkey(t+14*D),ex:true}];
- if(!Array.isArray(S.finMov))S.finMov=[];if(!S.finMov.length)S.finMov=[
-  {id:'vb-m1',ts:t-2*D,tipo:'egreso',medio:'banco',cat:'gastos',monto:4250000,concepto:'Luz del local Centro',by:'Administrador'},
-  {id:'vb-m2',ts:t-D,tipo:'ingreso',medio:'billetera',cat:'ventas',monto:1890000,concepto:'Señas de turnos por Mercado Pago',by:'Administrador'},
-  {id:'vb-m3',ts:t-3*D,tipo:'egreso',medio:'banco',cat:'comision',monto:185000,concepto:'Mantenimiento de cuenta',by:'Administrador'}];
- /* costo de insumos de cada servicio (para una rentabilidad real); la propina es del profesional */
- S.sales.forEach(s=>(s.items||[]).forEach(i=>{if(i.cost||i.rubro!=='bc-svc')return;i.cost=/propina/i.test(String(i.pid)+i.name)?i.price:Math.round(i.price*0.22);}));
- S.cfg.vbnFin=1;save();}catch(e){console.warn('vbn fin',e);}}
 function vbnClosed(){try{if(curScreen!=='mdsala'&&curScreen!=='bcdia')return;const v=$('#view');if(!v||$('#vbn-cl',v))return;const td=dkey(now());if(new Date(td+'T12:00:00').getDay()!==0)return;
  const d=document.createElement('div');d.id='vbn-cl';d.className='warnbox';d.style.margin='0 0 .8rem';d.innerHTML='Hoy es <b>domingo</b> y el local está cerrado. Los turnos de mañana ya están en la <a href="#" data-act="nav" data-id="bcagenda">Agenda de turnos</a>.';
  const h=v.querySelector('h1');const at=h&&h.closest('#view>*');v.insertBefore(d,at?at.nextSibling:v.firstChild);}catch(e){}}
 {const _sp=showPanel;showPanel=function(){vbnSecs();vbnDay();const r=_sp.apply(this,arguments);try{vbnSide();vbnPaint();vbnClosed();}catch(e){}return r;};}
-{let n=0;const t=setInterval(()=>{n++;if(typeof S==='object'&&S&&S.cfg&&Array.isArray(S.sales)){vbnFinSeed();clearInterval(t);}else if(n>40)clearInterval(t);},250);}
 /* Demo VB · cierres de caja de ejemplo: un turno por día con su corte Z sellado (sólo si la demo no tiene cierres). */
 (function(){
  function seed(){

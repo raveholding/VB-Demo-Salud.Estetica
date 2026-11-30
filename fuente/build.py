@@ -55,14 +55,12 @@ if os.path.exists('p29-crud.js'): parts.append('p29-crud.js')
 if os.path.exists('p27-prv-pro.js') and 'p4d-compras-ui.js' in parts: parts.insert(parts.index('p4e-factura.js' if 'p4e-factura.js' in parts else 'p4d-compras-ui.js')+1,'p27-prv-pro.js')
 # V27.25 · Atención al cliente: Hoy, Agenda y Pipeline (puerto desde AlmacenRAVE)
 if os.path.exists('p26-crm-pro.js') and 'p6j-crm.js' in parts and 'p5c-menusec.js' in parts: parts.insert(parts.index('p5c-menusec.js'),'p26-crm-pro.js')
-# V27.45 · Finanzas (puerto desde AlmacenRAVE) en Spa y Consultorio
-if PROFILE=='barber' and os.path.exists('p7d-finanzas.js'): parts.insert(parts.index('p7b-charts.js')+1,'p7d-finanzas.js');parts.insert(parts.index('p7d-finanzas.js')+1,'p7e-fin2.js')
 if PROFILE=='barber': parts.insert(parts.index('p5c-menusec.js'),'p11-barber.js')
 # V27.31 · rubros del local de turnos (barbería, peluquería, estética, uñas, tatuajes, consultorio) y fichas
 if PROFILE=='barber' and os.path.exists('p11f-rubros.js'): parts.insert(parts.index('p11-barber.js')+1,'p11f-rubros.js')
 if PROFILE=='barber' and os.path.exists('p11g-pro.js'): parts.insert(parts.index('p11f-rubros.js')+1,'p11g-pro.js')
 if MED: parts.insert(parts.index('p11g-pro.js')+1,'p11h-salud.js')
-# V27.45 · estética Vincular Business (barra en 9 secciones, botones grandes, Finanzas, cierres de ejemplo)
+# V27.45 · estética Vincular Business (barra en 9 secciones, botones grandes, cierres de ejemplo)
 if PROFILE=='barber' and os.path.exists('p11v-vbnuevo.js'): parts.insert(parts.index('p5-menu-boot.js'),'p11v-vbnuevo.js')
 # V26.37 · Centro Inteligente (p10-centro.js): módulo aislado.
 # V26.40: aprobado por el dueño para Almacén RAVE (apagado por defecto; lo activa el administrador). Kini no lo lleva salvo CI=1.

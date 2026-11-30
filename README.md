@@ -22,9 +22,8 @@ Un solo archivo (`index.html`): página pública adelante y panel del equipo en 
 
 
 ## V27.45 · estética Vincular Business (29/11/2026)
-- **Barra lateral nueva** en secciones claras y con íconos de color: Resumen · Agenda y turnos · Ventas y caja · Clientes y fidelidad · Servicios y stock · **Finanzas** · Equipo · Turnero y web · Sistema. Sin duplicados.
-- **«¿Qué querés hacer?»** arriba del Resumen: botones grandes para Vender, Nuevo turno, Hoy en el local, Agenda, Caja, Fichas, Club y Finanzas.
-- **Finanzas habilitado**: lo que entró y salió hoy, flujo de fondos con compromisos del local (alquiler, sueldos, insumos, servicios), a cobrar, a pagar, rentabilidad real (con el costo de insumos de cada servicio) y vista para el contador.
+- **Barra lateral nueva** en secciones claras y con íconos de color: Resumen · Agenda y turnos · Ventas y caja · Clientes y fidelidad · Servicios y stock · Equipo · Turnero y web · Sistema. Sin duplicados.
+- **«¿Qué querés hacer?»** arriba del Resumen: botones grandes para Vender, Nuevo turno, Hoy en el local, Agenda, Caja, Fichas, Club.
 - **Cajas cerradas completas**: un corte Z sellado por día y por sucursal con medios de pago, retiros, pagos y diferencias de arqueo.
 - Si se abre un **domingo** (local cerrado), la agenda muestra directamente el lunes y la sala de espera lo avisa.
 
