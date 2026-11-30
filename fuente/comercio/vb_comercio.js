@@ -1898,6 +1898,97 @@ function dkTick(){
  if(document.body.dataset.vbdPad!==need){document.body.dataset.vbdPad=need;document.body.style.setProperty('padding-bottom',need?`calc(${need} + env(safe-area-inset-bottom,0px))`:'');}}
 W.addEventListener('scroll',()=>{if(W.innerWidth>900)return;dkScrolling=true;clearTimeout(dkScrollT);dkTick();dkScrollT=setTimeout(()=>{dkScrolling=false;dkTick();},900);},{passive:true,capture:true});
 W.addEventListener('resize',dkTick);setInterval(dkTick,600);setTimeout(dkTick,800);
+
+/* ---------- 7) V27.49 · Vender más limpio: renglón compacto, total siempre a la vista y celular sin relleno ----------
+   Sólo cambia la presentación de la pantalla de venta (misma lógica, mismos atajos F1–F12).
+   · Renglón: nombre, cantidad con − y +, precio e importe en una línea; la categoría se oculta.
+   · Compu: el ticket es una columna fija; si hay muchos renglones se desplazan ellos y el Total y «Cobrar» quedan a la vista.
+   · Celular: las teclas F1–F12 en una fila deslizable, sin el texto de ayuda ni los avisos de impresora y lector.
+   · Acciones secundarias (presupuesto, envío, ingreso/egreso, pantalla del cliente, espera) agrupadas en una grilla que no se pisa. */
+const PV_CSS=`body.vbpos2 #pcart .vbp-lines{display:flex;flex-direction:column;gap:6px}
+body.vbpos2 #pcart .cline{padding:8px 10px!important;margin:0!important;border-radius:12px}
+body.vbpos2 #pcart .cline>.row{gap:8px;align-items:center;flex-wrap:nowrap}
+body.vbpos2 #pcart .cline>.row>b{font-size:.98rem;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+body.vbpos2 #pcart .cline>.row>.tag{display:none}
+body.vbpos2 #pcart .cline>.row>[data-act=prm]{min-height:32px!important;min-width:32px!important;height:32px;width:32px;padding:0!important;border-radius:10px;flex:none}
+body.vbpos2 #pcart .cline .f{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:6px}
+body.vbpos2 #pcart .cline .f>div{min-width:0}
+body.vbpos2 #pcart .cline .f label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.02em;opacity:.65;margin:0 0 2px}
+body.vbpos2 #pcart .cline .f input{min-height:38px!important;height:38px;padding:4px 8px!important;font-size:1rem;font-variant-numeric:tabular-nums;text-align:right;width:100%;min-width:0}
+body.vbpos2 #pcart .vbp-q{display:flex;align-items:stretch;gap:4px}
+body.vbpos2 #pcart .vbp-q input{text-align:center}
+body.vbpos2 #pcart .vbp-q button{flex:none;width:34px;min-height:38px;border-radius:10px;border:1px solid var(--line,#d8dce4);background:var(--card,#fff);color:inherit;font:700 18px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+body.vbpos2 #pcart .vbp-q button:hover{border-color:var(--gold,#c79a2b)}
+body.vbpos2 #pcart .vbfr{margin:.35rem 0 0}body.vbpos2 #pcart .vbfr button{min-height:34px}
+body.vbpos2 #pcart .vbfr-c button{min-height:30px!important;padding:2px 10px!important;font-size:.82rem!important;opacity:.85}
+body.vbpos2 #pcart .total{font-variant-numeric:tabular-nums}
+body.vbpos2 #pcart>p{margin:0!important}
+body.vbpos2 #pcart .cline [data-act=wsPack],body.vbpos2 #pcart .cline [data-act=pesar]{min-height:32px!important;padding:3px 10px!important;font-size:.8rem!important;border-radius:999px!important}
+body.vbpos2 #pcart .cline .row:has(>[data-act=wsPack]){gap:5px!important;margin-top:4px!important}
+body.vbpos2 #pcart .cline>.sm,body.vbpos2 #pcart .cline>p{font-size:.78rem!important;line-height:1.3;margin:.3rem 0 0!important}
+body.vbpos2 #pcart>.card .mut,body.vbpos2 #pcart>div>p.sm.mut{font-size:.78rem}
+#vbp-mbar{position:fixed;left:10px;right:10px;z-index:2147481000;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;border-radius:16px;background:#16181d;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.3);font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#vbp-mbar.on{display:flex}#vbp-mbar b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+#vbp-mbar button{min-height:44px;border:0;border-radius:12px;padding:0 16px;font:800 14px system-ui,sans-serif;background:var(--gold,#c79a2b);color:#111;cursor:pointer}body.vbpos2 #pcart>.row:has(>.total){margin-top:4px}
+body.vbpos2 #pcart .vbp-more{border:1px solid var(--line,#d8dce4);border-radius:12px;padding:0}
+body.vbpos2 #pcart .vbp-more>summary{cursor:pointer;list-style:none;padding:10px 12px;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:6px;min-height:44px}
+body.vbpos2 #pcart .vbp-more>summary::-webkit-details-marker{display:none}
+body.vbpos2 #pcart .vbp-more>summary::after{content:'▾';margin-left:auto;transition:transform .15s}body.vbpos2 #pcart .vbp-more[open]>summary::after{transform:rotate(180deg)}
+body.vbpos2 #pcart .vbp-more>summary small{font-weight:500;opacity:.7}
+body.vbpos2 #pcart .vbp-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 10px 10px}
+body.vbpos2 #pcart .vbp-g>.btn,body.vbpos2 #pcart .vbp-g>.row>.btn{white-space:normal;line-height:1.2;min-height:40px;font-size:.84rem;padding:6px 8px;margin:0;width:100%}
+body.vbpos2 #pcart .vbp-g>.row{display:contents}
+body.vbpos2 #pcart .vbp-g>.btn[data-act=qtSave]{grid-column:1/-1}
+@media(min-width:901px){body.vbpos2 #pcart{position:sticky;top:10px;align-self:start;max-height:var(--vbp-mh,calc(100vh - 20px));display:flex;flex-direction:column;gap:8px;overflow:hidden}
+ body.vbpos2 #pcart>*{flex:none}body.vbpos2 #pcart>.vbp-lines{flex:1 1 auto;min-height:150px;overflow:auto;padding-right:2px;overscroll-behavior:contain}
+ body.vbpos2 #pcart>.vbp-more[open]{max-height:45vh;overflow:auto}}
+@media(max-width:900px){body.vbpos2 .ux-desc{display:none}
+ body.vbpos2 #fbar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;padding-bottom:4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;grid-template-columns:none!important}
+ body.vbpos2 #fbar>.fk{flex:0 0 auto;min-width:86px;min-height:48px;scroll-snap-align:start}
+ body.vbpos2 #devchips{display:none!important}
+ body.vbpos2 #pcart .vbp-more>summary small{display:none}
+ body.vbpos2 .pos{grid-template-columns:minmax(0,1fr)!important}body.vbpos2 .pos>*,body.vbpos2 .pos .card{min-width:0!important;max-width:100%}
+ body.vbpos2 .row:has(>[data-act=prub]){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}body.vbpos2 .row:has(>[data-act=prub])>*{flex:0 0 auto}
+ body.vbpos2 #pcart .cline .f{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}}`;
+function pvFix(){const pc=document.getElementById('pcart');if(!pc)return;document.body.classList.add('vbpos2');
+ if(!document.getElementById('vbp-css')){const st=document.createElement('style');st.id='vbp-css';st.textContent=PV_CSS;document.head.appendChild(st);}
+ const ls=[...pc.children].filter(e=>e.classList&&e.classList.contains('cline'));
+ if(ls.length&&!pc.querySelector(':scope>.vbp-lines')){const w=document.createElement('div');w.className='vbp-lines';w.setAttribute('role','list');w.setAttribute('aria-label','Renglones del ticket');ls[0].before(w);ls.forEach(l=>{l.setAttribute('role','listitem');w.appendChild(l);});
+  const sel=w.querySelector('.cline.sel');if(sel&&w.scrollHeight>w.clientHeight)sel.scrollIntoView({block:'nearest'});}
+ pc.querySelectorAll('input[data-fld="qty"][data-line]').forEach(inp=>{if(inp.parentElement.classList.contains('vbp-q'))return;const i=+inp.dataset.line;
+  const q=document.createElement('span');q.className='vbp-q';inp.before(q);
+  q.innerHTML='<button type="button" data-vbq="-1" data-i="'+i+'" aria-label="Uno menos">−</button>';q.appendChild(inp);q.insertAdjacentHTML('beforeend','<button type="button" data-vbq="1" data-i="'+i+'" aria-label="Uno más">+</button>');});
+ /* acciones secundarias juntas, debajo de «Cobrar» */
+ if(!pc.querySelector(':scope>.vbp-more')){const acts=[...pc.children].filter(e=>e.matches&&(e.matches('.btn[data-act=qtSave],.btn[data-act=repPos]')||(e.classList.contains('row')&&e.querySelector('[data-act=mov],[data-act=csOpen],[data-act=giHold],[data-act=giHoldList]'))));
+  if(acts.length){const m=document.createElement('details');m.className='vbp-more';if(W.__vbpMore)m.open=true;
+   const hold=pc.querySelector('[data-act=giHoldList]');const n=hold&&(hold.textContent.match(/\((\d+)\)/)||[])[1];
+   m.innerHTML='<summary>Más acciones<small> · presupuesto, envío, efectivo'+(n?' · <b>'+n+' en espera</b>':', espera')+'</small></summary><div class="vbp-g"></div>';
+   m.addEventListener('toggle',()=>{W.__vbpMore=m.open;try{pvH();}catch(e){}});
+   acts[0].before(m);const g=m.querySelector('.vbp-g');acts.forEach(a=>g.appendChild(a));}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vbq]');if(!b||typeof lineEdit!=='function')return;e.preventDefault();e.stopPropagation();const i=+b.dataset.i,L=pos.lines[i];if(!L)return;
+ const kg=L.unit&&L.unit!=='u'&&L.unit!=='fr';const st=kg?0.1:1;let q=Math.round(((+L.qty||0)+st*(+b.dataset.vbq))*1000)/1000;
+ if(q<=0){if(typeof toast==='function')toast('Para sacar el producto tocá ✕',0);return;}pos.sel=i;lineEdit(i,'qty',q);},true);
+/* alto del ticket en compu: hasta el borde de abajo, o hasta los botones flotantes si quedan encima de la columna */
+function pvH(){const pc=document.getElementById('pcart');if(!pc||W.innerWidth<=900)return;const r=pc.getBoundingClientRect();let lim=innerHeight-12;
+ document.querySelectorAll('.vbd-item').forEach(e=>{const st=getComputedStyle(e);if(st.display==='none'||e.classList.contains('vbd-hide'))return;const b=e.getBoundingClientRect();if(b.left<r.right&&b.right>r.left)lim=Math.min(lim,b.top-10);});
+ const mh=Math.max(260,Math.round(lim-Math.max(r.top,10)));pc.style.setProperty('--vbp-mh',mh+'px');}
+W.addEventListener('scroll',()=>{try{pvH();}catch(e){}},{passive:true});W.addEventListener('resize',()=>{try{pvH();}catch(e){}});
+/* celular: barra con el total y «Ver ticket y cobrar» en los sistemas que no la traen */
+function pvTabH(){const H=innerHeight;let b=0;for(const e of document.querySelectorAll('nav,footer,[class*=tab],[class*=bottom],[class*=mnav],[id*=nav]')){if(e.id==='vbp-mbar'||e.closest('#vbp-mbar'))continue;const r=e.getBoundingClientRect();if(r.width<innerWidth*.8||r.bottom<H-2||r.height>140||r.height<20)continue;const st=getComputedStyle(e);if(st.position!=='fixed'||st.display==='none')continue;b=Math.max(b,H-r.top);}return b;}
+function pvBar(){const pc=document.getElementById('pcart');let b=document.getElementById('vbp-mbar');
+ const show=pc&&W.innerWidth<=900&&!document.getElementById('pos-mbar')&&typeof pos==='object'&&pos.lines&&pos.lines.length>0;
+ if(!show){if(b)b.classList.remove('on');return;}
+ if(!b){b=document.createElement('div');b.id='vbp-mbar';b.setAttribute('role','region');b.setAttribute('aria-label','Total del ticket');document.body.appendChild(b);
+  b.addEventListener('click',e=>{if(!e.target.closest('button'))return;const c=document.getElementById('pcart');c&&c.scrollIntoView({behavior:'smooth',block:'start'});});}
+ const r=pc.getBoundingClientRect(),inView=r.top<innerHeight-150&&r.bottom>0;
+ let tot='';try{tot=typeof posTotal==='function'?money(posTotal()):'';}catch(e){}if(!tot){const t=pc.querySelector('.total');tot=t?t.textContent:'';}
+ const n=pos.lines.reduce((a,l)=>a+(l.unit==='u'?(+l.qty||0):1),0);
+ b.innerHTML='<div>'+Math.round(n)+' artículo'+(Math.round(n)===1?'':'s')+'<b>'+esc(tot)+'</b></div><button type="button">Ver ticket y cobrar ›</button>';
+ b.style.bottom=(pvTabH()+10)+'px';b.classList.toggle('on',!inView);}
+W.addEventListener('scroll',()=>{try{pvBar();}catch(e){}},{passive:true});
+function pvInit(){if(typeof posCart!=='function'||typeof pos!=='object'||W.__vbpos2)return;W.__vbpos2=1;const _pc2=posCart;posCart=function(){const r=_pc2.apply(this,arguments);try{pvFix();pvH();pvBar();}catch(e){}return r;};
+ setInterval(()=>{try{if(document.getElementById('pcart')){if(!document.querySelector('#pcart>.vbp-lines,#pcart>.vbp-more'))pvFix();pvH();pvBar();}else{pvBar();document.body.classList.remove('vbpos2');}}catch(e){}},700);}
+setTimeout(pvInit,600);setTimeout(pvInit,3000);
 W.VBCOM.scan=scanOpen;W.VBCOM.scanDeliver=deliver;
 
 
@@ -1929,6 +2020,7 @@ function fracInit(){if(typeof lineEdit!=='function'||typeof pos!=='object'||type
   ov.addEventListener('keydown',e=>{if(e.key==='Enter')ok();if(e.key==='Escape')ov.remove();});}
  const parseF=s=>{s=String(s||'').trim().replace(',','.');const m=s.match(/^(\d+)\s*\/\s*(\d+)$/);if(m)return +m[1]/+m[2];const n=parseFloat(s);return n;};
  document.addEventListener('click',e=>{const b=e.target.closest('[data-vbfr]');if(!b)return;e.preventDefault();const i=+b.dataset.i;const Lx=pos.lines[i];if(!Lx)return;const k=b.dataset.vbfr;const p=pr(Lx.pid)||{};
+  if(k==='open'){W.__vbfrOpen=Lx;return posCart();}
   if(k==='q')return setQ(i,+b.dataset.q);
   if(k==='otra')return ask('Otra fracción','<p class="mut">'+esc(Lx.name)+'. Escribí la cantidad con decimales o como fracción (por ejemplo 0,3 · 1/3 · 1,5).</p><label>Cantidad<input inputmode="decimal" value="'+esc(String(Lx.qty).replace('.',','))+'"></label>',ov=>{const q=parseF(ov.querySelector('input').value);if(!(q>0&&q<=9999))return 'Escribí una cantidad mayor a cero.';setQ(i,Math.round(q*1000)/1000);return true;});
   if(k==='imp')return ask('Vender por importe','<p class="mut">'+esc(Lx.name)+' · '+esc(typeof money==='function'?money(Lx.price):'')+' la unidad. El sistema calcula la fracción.</p><label>¿Cuánto quiere llevar en $?<input inputmode="decimal" placeholder="Ej.: 1500"></label>',ov=>{const c=parseF(ov.querySelector('input').value);if(!(c>0))return 'Escribí un importe mayor a cero.';Lx.frac=1;Lx.sueltas=null;Lx.name=String(Lx.name).replace(/ · \d+ de \d+ sueltas$/,'');lineEdit(i,'amt',String(c).replace('.',','));return true;});
@@ -1937,6 +2029,8 @@ function fracInit(){if(typeof lineEdit!=='function'||typeof pos!=='object'||type
  const _pc=posCart;
  posCart=function(){const r=_pc.apply(this,arguments);try{
   document.querySelectorAll('input[data-fld="qty"][data-line]').forEach(inp=>{const i=+inp.dataset.line;const Lx=pos.lines[i];if(!isU(Lx))return;const isK=kit(pr(Lx.pid));if(isK)return;const f=inp.closest('.f');if(!f||f.nextElementSibling&&f.nextElementSibling.classList.contains('vbfr'))return;
+   const selI=(typeof pos.sel==='number'&&pos.lines[pos.sel])?pos.sel:pos.lines.length-1;if(i!==selI&&!Lx.frac)return;
+   if(!Lx.frac&&W.__vbfrOpen!==Lx){f.insertAdjacentHTML('afterend','<div class="vbfr vbfr-c"><button type="button" data-vbfr="open" data-i="'+i+'" aria-expanded="false">✂️ Fraccionar</button></div>');return;}
    const q=Lx.qty;const on=v=>Lx.frac&&!Lx.sueltas&&Math.abs(q-v)<1e-6?' on':'';
    f.insertAdjacentHTML('afterend','<div class="vbfr" role="group" aria-label="Vender fraccionado"><span class="l">✂️ '+(isK?'Porción':'Fraccionar')+'</span><button type="button" data-vbfr="q" data-q="0.25" data-i="'+i+'" class="'+on(.25)+'">¼</button><button type="button" data-vbfr="q" data-q="0.5" data-i="'+i+'" class="'+on(.5)+'">½</button><button type="button" data-vbfr="q" data-q="0.75" data-i="'+i+'" class="'+on(.75)+'">¾</button><button type="button" data-vbfr="otra" data-i="'+i+'">Otra…</button><button type="button" data-vbfr="imp" data-i="'+i+'">$ Por importe</button>'+(isK?'':'<button type="button" data-vbfr="sue" data-i="'+i+'">Sueltas…</button>')+(Lx.frac?'<span class="vbfr-tag">Fraccionado: '+esc(fmtQ(q))+(Lx.sueltas?' ('+Lx.sueltas.k+'/'+Lx.sueltas.n+')':'')+'</span>':'')+'</div>');});
  }catch(e){}return r;};}
