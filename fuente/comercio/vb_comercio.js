@@ -1950,6 +1950,20 @@ body.vbpos2 #pcart .vbp-g>.btn[data-act=qtSave]{grid-column:1/-1}
  body.vbpos2 .pos{grid-template-columns:minmax(0,1fr)!important}body.vbpos2 .pos>*,body.vbpos2 .pos .card{min-width:0!important;max-width:100%}
  body.vbpos2 .row:has(>[data-act=prub]){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}body.vbpos2 .row:has(>[data-act=prub])>*{flex:0 0 auto}
  body.vbpos2 #pcart .cline .f{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}}`;
+/* miniaturas: los productos sin foto muestran un ícono del producto sobre un color suave en lugar del carrito gris */
+const PV_IC=[[/chocolate|bomb[oó]n|barrita/i,'🍫'],[/\byerba|\bmate\b/i,'🧉'],[/caf[eé]/i,'☕'],[/\bt[eé]\b|saquito/i,'🍵'],[/az[uú]car|endulz/i,'🍬'],[/fideo|tallar|spaghetti|ravio|ñoqui|pasta(?! dental)/i,'🍝'],[/arroz/i,'🍚'],[/aceite|oliva/i,'🫒'],[/leche|yogur/i,'🥛'],[/queso|muzza|mozza/i,'🧀'],[/jam[oó]n|fiambre|salame/i,'🥓'],[/manteca|crema/i,'🧈'],
+ [/cerveza/i,'🍺'],[/vino|malbec|torront|espumante|champ/i,'🍷'],[/fernet|gin|vodka|whisk|licor|aperitivo/i,'🥃'],[/\bagua\b|mineral/i,'💧'],[/jugo|polvo/i,'🧃'],[/gaseosa|cola|lima|pomelo|soda|t[oó]nica/i,'🥤'],[/energ/i,'⚡'],
+ [/alfajor|galleti|bizcoch|oblea/i,'🍪'],[/chicle|caramelo|gomit|pastilla|golosina/i,'🍬'],[/papas|snack|man[ií]|chizito|palito/i,'🥔'],[/\bpan\b|tostada|grisin/i,'🍞'],[/harina|polenta/i,'🌾'],[/huevo/i,'🥚'],
+ [/tomate|pur[eé]/i,'🍅'],[/\bsal\b|condimento|pimienta/i,'🧂'],[/lavandina|detergente|limpiador|desinfect|suavizante|jab[oó]n en polvo/i,'🧴'],[/shampoo|acondicion|jab[oó]n|desodorante|crema de/i,'🧴'],[/pasta dental|cepillo/i,'🪥'],[/papel|servillet|rollo/i,'🧻'],[/pañal/i,'🍼'],
+ [/reloj/i,'⌚'],[/gorra|gorro|sombrero/i,'🧢'],[/lente|anteojo/i,'🕶️'],[/anillo/i,'💍'],[/cadena|collar|dije|pulsera|esclava|aro/i,'📿'],[/billetera|cintur[oó]n|mochila|bolso/i,'👜'],[/vaso|taza|jarra|plato|olla|sart[eé]n|cubierto|bowl/i,'🍽️'],[/termo/i,'🧉'],[/vela|aroma|difusor/i,'🕯️'],
+ [/cigarr|tabaco/i,'🚬'],[/pila|cargador|cable|auricular/i,'🔌'],[/helado/i,'🍦'],[/carb[oó]n|le[ñn]a/i,'🔥']];
+const PV_COL=['#fde8d7','#e3f0fb','#e6f5e9','#fbe7ef','#efe9fb','#fff4d6','#e0f4f4','#f6ece2'];
+function pvIcons(root){(root||document).querySelectorAll('.pt-ni').forEach(el=>{if(el.dataset.vbi)return;el.dataset.vbi='1';if(!/🛒/.test(el.textContent))return;
+ const b=el.closest('button,.pt-b');const nm=((b&&b.querySelector('b'))||{}).textContent||'';const hit=PV_IC.find(x=>x[0].test(nm));
+ let h=0;for(const ch of nm)h=(h*31+ch.charCodeAt(0))>>>0;el.style.background=PV_COL[h%PV_COL.length];
+ if(hit){el.textContent=hit[1];el.classList.add('vbi-e');}else{el.textContent=(nm.trim()[0]||'·').toUpperCase();el.classList.add('vbi-l');}});}
+if(!document.getElementById('vbi-css')){const st=document.createElement('style');st.id='vbi-css';st.textContent='.pt-ni.vbi-e{font-size:30px!important;filter:none!important;opacity:1!important}.pt-ni.vbi-l{font:800 26px/1 system-ui,sans-serif!important;color:#4a4a55!important;opacity:1!important}';document.head.appendChild(st);}
+setInterval(()=>{try{pvIcons();}catch(e){}},900);
 function pvFix(){const pc=document.getElementById('pcart');if(!pc)return;document.body.classList.add('vbpos2');
  if(!document.getElementById('vbp-css')){const st=document.createElement('style');st.id='vbp-css';st.textContent=PV_CSS;document.head.appendChild(st);}
  const ls=[...pc.children].filter(e=>e.classList&&e.classList.contains('cline'));
