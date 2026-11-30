@@ -25,6 +25,7 @@ Un solo archivo (`index.html`): página pública adelante y panel del equipo en 
 - **Barra lateral nueva** en secciones claras y con íconos de color: Resumen · Agenda y turnos · Ventas y caja · Clientes y fidelidad · Servicios y stock · Equipo · Turnero y web · Sistema. Sin duplicados.
 - **«¿Qué querés hacer?»** arriba del Resumen: botones grandes para Vender, Nuevo turno, Hoy en el local, Agenda, Caja, Fichas, Club.
 - **Cajas cerradas completas**: un corte Z sellado por día y por sucursal con medios de pago, retiros, pagos y diferencias de arqueo.
+- **Seña del turno online:** al reservar en el turnero, los servicios largos piden la seña (20 %) con **Mercado Pago** (confirma el turno al instante) o **transferencia** (alias y CBU para copiar y comprobante por WhatsApp), o «pagar después» (queda a confirmar). La seña aparece en Fichas → Señas con su medio y número de operación. En la demo el pago es simulado.
 - Si se abre un **domingo** (local cerrado), la agenda muestra directamente el lunes y la sala de espera lo avisa.
 
 ## Qué cambió respecto de la versión anterior

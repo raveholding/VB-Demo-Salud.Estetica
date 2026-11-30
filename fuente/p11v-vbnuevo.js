@@ -20,12 +20,14 @@ const VBN_CSS=`
 #side a[data-ux] .qs-e{display:inline-grid;place-items:center;flex:none;width:1.7rem;font-size:1.15rem;line-height:1}
 #side a.ux-pos-btn .qs-e{font-size:1.25rem}
 #side .ux-sec{letter-spacing:.3px}
+body.vb-dlg-open #vbg-pill,body.vb-dlg-open .vbk-fab{display:none!important}
 #top .bcr-top select{max-width:180px;text-overflow:ellipsis}
 @media(min-width:901px) and (max-width:2100px){#top #devtag{display:none}#top .ux-search{max-width:220px}}
 @media(max-width:600px){#qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#qa-grid button{min-width:0;padding:.7rem .6rem;gap:.5rem;font-size:1rem}#qa-grid button>span:last-child{min-width:0;overflow-wrap:anywhere}#qa-grid button.pri{grid-column:1/-1;min-height:80px;font-size:1.2rem}}
 @media(max-width:900px){#vb-tab button{min-height:56px}#view{padding-bottom:6.5rem!important}#top a[href="#menu"]{display:none!important}#top{overflow-x:auto;scrollbar-width:none}#top::-webkit-scrollbar{display:none}}`;
 {const st=document.createElement('style');st.id='vbn-css';st.textContent=VBN_CSS;document.head.appendChild(st);}
 const VBN_MED=!!window.VB_MED;
+const vRP=()=>{try{return window.BCR?BCR.RP():null;}catch(e){return null;}},vRK=()=>{try{return window.BCR?BCR.RK():'';}catch(e){return '';}},vST=()=>window.BCR?BCR.ST():null;
 const VBN_SEC=['Resumen','Agenda y turnos','Ventas y caja','Clientes','Servicios y stock','Equipo','Menú y web','Sistema','Otros'];
 const VBN_OF={inicio:'Resumen',centro:'Resumen',mddash:'Resumen',
  bchoy:'Agenda y turnos',bcagenda:'Agenda y turnos',bcdia:'Agenda y turnos',mdsala:'Agenda y turnos',bccrm:'Agenda y turnos',bcmis:'Agenda y turnos',
@@ -41,7 +43,7 @@ const VBN_EMO={vender:'🛒',inicio:'📊',centro:'✨',mddash:'📈',bchoy:'�
  bcins:'🧴',bcstock:'🏬',inventario:'📦',mermas:'♻️',proveedores:'🤝',precios:'🏷️',finanzas:'💰',contable:'📒',mdcob:'🏥',
  bcbarb:'🧑‍⚕️',bcrank:'🏆',mdliq:'🧾',personal:'🕒',rrhh:'🧑‍💼',portal:'🙋',tareas:'✅',menuadmin:'🌐',legal:'⚖️',
  config:'⚙️',modulos:'🧩',roles:'🔐',auditoria:'🕵️',integ:'🔌',impex:'📤',dispositivos:'🖨️',nube:'☁️',copias:'💾'};
-function vbnRub(){try{return typeof RK==='function'?RK():'';}catch(e){return '';}}
+function vbnRub(){return vRK();}
 function vbnEmo(k){if(k==='bcbarb'){const r=vbnRub();return r==='barberia'?'💈':r==='medico'||r==='odonto'||VBN_MED?'🧑‍⚕️':r==='tatuajes'?'🖋️':'💆';}return VBN_EMO[k];}
 function vbnSecs(){try{Object.keys(VBN_OF).forEach(k=>{UX_SEC_OF[k]=VBN_OF[k];});Object.keys(UX_SEC_OF).forEach(k=>{if(!VBN_SEC.includes(UX_SEC_OF[k]))UX_SEC_OF[k]=VBN_OF[k]||'Otros';});
  if(UX_SEC_ORDER.join('|')!==VBN_SEC.join('|'))UX_SEC_ORDER.splice(0,UX_SEC_ORDER.length,...VBN_SEC);
@@ -49,13 +51,13 @@ function vbnSecs(){try{Object.keys(VBN_OF).forEach(k=>{UX_SEC_OF[k]=VBN_OF[k];})
  if(VBN_MED&&!UX_GROUPS.mdplan){UX_GROUPS.mdplan={t:()=>'Planes y presupuestos',icon:'list',items:[['mdplan','Planes de tratamiento'],['presup','Presupuestos']]};UX_GROUPS.mdliq={t:()=>'Profesionales y liquidación',icon:'users',items:[['mdliq','Liquidación'],['bcbarb','Médicos y agenda']]};}
  if(!UX_GROUPS.equipo)UX_GROUPS.equipo={t:()=>'Personal y RR. HH.',icon:'users',items:[['personal','Personal y fichaje'],['rrhh','Recursos Humanos'],['portal','Mi portal'],['tareas','Tareas y organigrama']]};}catch(e){}}
 vbnSecs();
-{const _h=window.uxSecHook;window.uxSecHook=k=>{let pac=false;try{pac=!!(typeof RP==='function'&&RP().pac);}catch(e){}
+{const _h=window.uxSecHook;window.uxSecHook=k=>{let pac=false;try{pac=!!(vRP()&&vRP().pac);}catch(e){}
  if(k==='Clientes')return pac||VBN_MED?'Pacientes':'Clientes y fidelidad';if(k==='Menú y web')return 'Turnero y web';if(k==='Agenda y turnos')return 'Agenda y turnos';
  return (_h&&_h(k))||'';};}
 function vbnSide(){const sd=document.getElementById('side');if(!sd)return;
  sd.querySelectorAll('a[data-ux]').forEach(a=>{const e=vbnEmo(a.dataset.ux)||vbnEmo(a.dataset.id);if(!e)return;const old=a.querySelector('.qs-e');if(old){if(old.textContent!==e)old.textContent=e;return;}
   const ic=a.querySelector('svg');const s=document.createElement('span');s.className='qs-e';s.setAttribute('aria-hidden','true');s.textContent=e;if(ic)ic.replaceWith(s);else a.insertBefore(s,a.firstChild);});}
-function vbnQA(){const s=typeof openSess==='function'?openSess():null;const V=k=>{try{return uxVis(k);}catch(e){return false;}};const L=[];let pac=VBN_MED;try{pac=pac||!!RP().pac;}catch(e){}
+function vbnQA(){const s=typeof openSess==='function'?openSess():null;const V=k=>{try{return uxVis(k);}catch(e){return false;}};const L=[];let pac=VBN_MED;try{pac=pac||!!(vRP()&&vRP().pac);}catch(e){}
  if(V('vender'))L.push(['vender','🛒','Vender',pac?'Cobrar consulta o copago':'Cobrar servicio o producto','pri']);
  if(V('bcagenda'))L.push(['_turno','➕','Nuevo turno','Con el horario libre']);
  if(V('mdsala'))L.push(['mdsala','🪑','Sala de espera','En vivo, con llamado']);else if(V('bchoy'))L.push(['bchoy','📍','Hoy en el local','Quién viene y quién está']);
@@ -72,6 +74,20 @@ function vbnPaint(){if(curScreen!=='inicio')return;const v=$('#view');if(!v||$('
   if(id==='_turno'){go('bcagenda');setTimeout(()=>{try{A.bcNuevo();}catch(er){}},150);return;}go(id);});}
 /* si hoy el local está cerrado (domingo) la agenda abre en el próximo día hábil */
 function vbnDay(){try{if(typeof BCU!=='object'||BCU.agDay||BCU._vbn)return;BCU._vbn=1;const td=dkey(now());if(new Date(td+'T12:00:00').getDay()===0)BCU.agDay=addDays(td,1);}catch(e){}}
+/* ===== V27.45 · Seña del turno online: el turnero cobra la seña con Mercado Pago o transferencia (simulado en la demo) =====
+   La seña queda en Fichas → Señas con su medio y número de operación; pagada con Mercado Pago confirma el turno. */
+const VBN_PAY={alias:'MI.SPA.TURNOS',cbu:'0070 0992 2000 0067 8912 34',tit:'Mi Spa S.R.L. (demo)',banco:'Banco Galicia'};
+function vbnTurnoN(n){try{return G().turnos.find(x=>+x.n===+n);}catch(e){return null;}}
+function vbnSenaAmt(t){const P=vRP();if(!P||!P.sena||!t)return 0;if(P.senaMin&&(t.dur||0)<P.senaMin)return 0;return Math.round(bcSvcTot(t.svcs)*P.sena/100/10000)*10000;}
+if(window.BC_API&&BC_API.book&&window.BCR){const _b=BC_API.book;
+ BC_API.book=function(o){const r=_b.apply(this,arguments);try{if(r&&r.ok){const t=vbnTurnoN(r.n);const a=t?vbnSenaAmt(t):0;
+  if(a){const P=vRP();vST().sena[t.id]={amt:a,st:'pend',f:'',m:'',web:1};r.sena=Object.assign({amt:a/100,pct:P.sena,rest:Math.max(0,r.total-a/100)},VBN_PAY,{tit:(P.ten||'Mi Spa')+' S.R.L. (demo)',alias:String(P.ten||'MI SPA').normalize('NFD').replace(/[^A-Za-z ]/g,'').trim().toUpperCase().replace(/\s+/g,'.')+'.TURNOS'});save();}}}catch(e){console.warn('seña',e);}return r;};
+ BC_API.senaPay=function(n,m){const t=vbnTurnoN(n);if(!t)return{ok:false,msg:'No encontramos el turno.'};const x=vST().sena[t.id];if(!x)return{ok:false,msg:'Este turno no lleva seña.'};
+  if(m==='mp'){x.st='pagada';x.f=dkey(now());x.m='mp';x.ref='MP-'+String(now()).slice(-9);if(t.st==='pend')t.st='conf';audit('SENA_COBRADA','turno #'+t.n+' · Mercado Pago (turnero web) · '+money(x.amt)+' · '+x.ref);}
+  else if(m==='transf'){x.m='transf';x.inf=dkey(now());audit('SENA_INFORMADA','turno #'+t.n+' · transferencia informada en la web · '+money(x.amt));}
+  else audit('SENA_PENDIENTE','turno #'+t.n+' · el cliente paga la seña después · '+money(x.amt));
+  save();let wa='';try{wa=waLink('Hola! Te mando el comprobante de la transferencia de la seña ('+money(x.amt)+') del turno #'+t.n+' para el '+bcDayLbl(t.day).toLowerCase()+' a las '+bcHM(t.t)+'. Soy '+t.name+'.',bcBr(t.br).wa);}catch(e){}
+  return{ok:true,st:x.st,ref:x.ref||'',wa};};}
 function vbnClosed(){try{if(curScreen!=='mdsala'&&curScreen!=='bcdia')return;const v=$('#view');if(!v||$('#vbn-cl',v))return;const td=dkey(now());if(new Date(td+'T12:00:00').getDay()!==0)return;
  const d=document.createElement('div');d.id='vbn-cl';d.className='warnbox';d.style.margin='0 0 .8rem';d.innerHTML='Hoy es <b>domingo</b> y el local está cerrado. Los turnos de mañana ya están en la <a href="#" data-act="nav" data-id="bcagenda">Agenda de turnos</a>.';
  const h=v.querySelector('h1');const at=h&&h.closest('#view>*');v.insertBefore(d,at?at.nextSibling:v.firstChild);}catch(e){}}

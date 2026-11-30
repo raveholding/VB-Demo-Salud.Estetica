@@ -68,6 +68,8 @@ footer{padding:34px 0 60px;text-align:center;color:var(--mut);font-size:13px}foo
 .ok-big{text-align:center;padding:8px 0}.ok-big .ic{width:72px;height:72px;border-radius:50%;background:#128c4b;display:grid;place-items:center;margin:0 auto 10px;font-size:36px}
 .mut{color:var(--mut)}.sm{font-size:13px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body:has(#dlg .ov) .vbk-fab,body:has(#dlg .ov) [class*=vbk-][class*=fab],body:has(#dlg .ov) #vbk-acc-fab{display:none!important}
+.opt.on{background:color-mix(in srgb,var(--acc,#d3263a) 16%,#151515)!important}
 </style></head>
 <body>
 <div class="top"><div class="wrap"><img src="__LOGO__" alt=""><div class="brand">BACANO<small>SHOW ROOM · BARBER SHOP</small></div>
@@ -141,7 +143,7 @@ var STEPS=['Servicios','Sucursal y barbero','Día y horario','Tus datos'];
 function book(o){B={step:0,svcs:o.svc?[o.svc]:[],br:o.br||'',barb:o.barb||'',day:'',t:'',tb:'',name:'',tel:'',note:''};if(B.svcs.length&&B.br)B.step=2;else if(B.svcs.length)B.step=1;drawB();}
 function closeB(){B=null;$('#dlg').innerHTML='';document.body.style.overflow='';}
 function bSum(){var tot=0,d=0;B.svcs.forEach(function(id){var s=svcOf(id);if(s){tot+=s.price;d+=s.dur;}});return {tot:tot,dur:d};}
-function drawB(){if(!B)return;document.body.style.overflow='hidden';var s=B.step,x=bSum(),h='';
+function drawB(){if(!B)return;if(B.step==='pay'){drawPay();return;}document.body.style.overflow='hidden';var s=B.step,x=bSum(),h='';
  if(s===0)h=C.svcs.map(function(v){var on=B.svcs.indexOf(v.id)>=0;return '<button class="opt'+(on?' on':'')+'" data-a="bsvc" data-id="'+v.id+'" aria-pressed="'+on+'"><span class="sp"><b>'+esc(v.n)+'</b><small>'+esc(v.d)+' · '+v.dur+' min</small></span><b>'+money(v.price)+'</b></button>';}).join('');
  if(s===1){h='<label>Sucursal</label>'+C.brs.map(function(b){var on=B.br===b.id;return '<button class="opt'+(on?' on':'')+'" data-a="bbr" data-id="'+b.id+'"><span class="mini" style="--c:'+b.color+'">'+esc(b.short[0])+'</span><span class="sp"><b>'+esc(b.name)+'</b><small>'+esc(b.dir)+'</small></span></button>';}).join('');
   if(B.br){h+='<label>Barbero</label><button class="opt'+(B.barb===''?' on':'')+'" data-a="bbarb" data-id=""><span class="mini" style="--c:#888">★</span><span class="sp"><b>El primero libre</b><small>Más horarios disponibles</small></span></button>'+C.barbs.filter(function(b){return b.br===B.br;}).map(function(b){var on=B.barb===b.id;return '<button class="opt'+(on?' on':'')+'" data-a="bbarb" data-id="'+b.id+'"><span class="mini" style="--c:'+b.color+'">'+esc(ini(b.name))+'</span><span class="sp"><b>'+esc(b.name)+'</b><small>'+esc(b.esp)+'</small></span></button>';}).join('');}}
@@ -160,7 +162,31 @@ function confirmB(){B.name=$('#bk-n').value.trim();B.tel=$('#bk-w').value.trim()
  var r=P.book({br:B.br,barb:B.barb||B.tb,day:B.day,t:B.t,svcs:B.svcs,name:B.name,tel:B.tel,note:B.note});
  if(!r.ok){$('#bk-m').innerHTML='<p class="msg err">'+esc(r.msg)+'</p>';if(/ocup/.test(r.msg)){B.t='';B.step=2;setTimeout(drawB,1400);}return;}
  B.okHTML='<div class="ok-big"><div class="ic">✓</div><p style="font-size:17px;margin:0"><b>Turno #'+r.n+'</b></p><p class="mut" style="margin:4px 0 0">'+esc(r.when)+' · '+esc(r.br)+'</p></div><div class="sum"><div><span>Servicios</span><b>'+esc(r.svc)+'</b></div><div><span>Con</span><b>'+esc(r.barb)+'</b></div><div><span>Dirección</span><b>'+esc(r.dir)+'</b></div><div><span>Total</span><b>'+money(r.total)+'</b></div></div><p class="sm mut">Te vamos a confirmar por WhatsApp. Si querés, avisanos vos ahora:</p><div class="cta" style="margin-top:6px"><a class="btn wa" href="'+r.wa+'" target="_blank" rel="noopener noreferrer">💬 Avisar por WhatsApp</a><a class="btn" href="'+r.gcal+'" target="_blank" rel="noopener noreferrer">📅 Agregar a Google Calendar</a></div>'+(r.socio?'<p class="msg ok">Sos socio del Club: esta visita te suma un sello.</p>':'<p class="msg ok">¿Todavía no sos del Club Bacano? <a href="#club" data-a="bclose">Sumate gratis</a> y cada visita suma un sello.</p>');
- B.step=4;drawB();try{C=P.ctx();}catch(e){}}
+ B.r=r;if(r.sena&&r.sena.amt&&P.senaPay){B.step='pay';B.pm='mp';}else B.step=4;drawB();try{C=P.ctx();}catch(e){}}
+/* V27.45 · seña del turno online: Mercado Pago (al instante) o transferencia (con comprobante por WhatsApp). En la demo el pago es simulado. */
+function payDone(kind,res){var r=B.r,x=r.sena,h='';
+ if(kind==='mp')h='<p class="msg ok">✓ <b>Seña de '+money(x.amt)+' pagada</b> con Mercado Pago'+(res&&res.ref?' (operación '+esc(res.ref)+')':'')+'. Tu turno quedó <b>confirmado</b>. El día del turno pagás el resto: '+money(x.rest)+'.</p>';
+ else if(kind==='transf')h='<p class="msg ok"><b>Seña informada por transferencia.</b> Mandanos el comprobante por WhatsApp y te confirmamos el turno.</p><div class="cta" style="margin:8px 0"><a class="btn wa" href="'+(res&&res.wa||r.wa)+'" target="_blank" rel="noopener noreferrer">📎 Enviar comprobante</a></div>';
+ else h='<p class="msg err">Tu turno queda <b>a confirmar</b> hasta recibir la seña de '+money(x.amt)+'. Tenés 24 h para pagarla; después el horario se libera.</p>';
+ B.okHTML=h+B.okHTML;B.step=4;drawB();}
+function drawPay(){var r=B.r,x=r.sena,m=B.pm;document.body.style.overflow='hidden';
+ var opt=function(k,ic,t,d){var on=m===k;return '<button class="opt'+(on?' on':'')+'" data-a="ppm" data-id="'+k+'" aria-pressed="'+on+'"><span class="mini" style="--c:'+(k==='mp'?'#5fb3f3':'#e8c98d')+'">'+ic+'</span><span class="sp"><b>'+t+'</b><small>'+d+'</small></span></button>';};
+ var body='<div class="sum"><div><span>Turno</span><b>#'+r.n+' · '+esc(r.when)+'</b></div><div><span>Servicios</span><b>'+esc(r.svc)+'</b></div><div><span>Total del turno</span><b>'+money(r.total)+'</b></div><div><span>Seña ('+x.pct+' %)</span><b style="font-size:18px">'+money(x.amt)+'</b></div><div><span>Pagás en el local</span><b>'+money(x.rest)+'</b></div></div>'
+  +'<p class="sm mut" style="margin:0 0 10px">La seña asegura tu horario y se descuenta del total el día del turno.</p>'
+  +opt('mp','💳','Mercado Pago','Tarjeta de crédito o débito, o dinero en cuenta · se confirma al instante')
+  +opt('transf','🏦','Transferencia','Desde tu banco o billetera, con el comprobante por WhatsApp');
+ if(m==='transf')body+='<div class="sum"><div><span>Alias</span><b>'+esc(x.alias)+' <button class="btn sm" data-a="pcopy" data-v="'+esc(x.alias)+'">Copiar</button></b></div><div><span>CBU</span><b style="font-size:12.5px">'+esc(x.cbu)+' <button class="btn sm" data-a="pcopy" data-v="'+esc(x.cbu)+'">Copiar</button></b></div><div><span>Titular</span><b>'+esc(x.tit)+'</b></div><div><span>Banco</span><b>'+esc(x.banco)+'</b></div><div><span>Importe</span><b>'+money(x.amt)+'</b></div></div>';
+ if(B.busy)body='<div class="ok-big"><div class="ic" style="animation:spin 1s linear infinite">◌</div><p style="font-size:16px;margin:0"><b>Procesando el pago…</b></p><p class="mut" style="margin:4px 0 0">'+money(x.amt)+' con Mercado Pago</p></div>';
+ $('#dlg').innerHTML='<style>@keyframes spin{to{transform:rotate(360deg)}}</style><div class="ov" data-a="bx"><div class="dlg" role="dialog" aria-modal="true" aria-label="Pagar la seña"><div class="dh"><h3>Confirmá tu turno con la seña</h3><button class="x" data-a="plater" aria-label="Cerrar">✕</button></div>'
+  +'<div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div><p class="steplbl">Último paso · Seña de '+money(x.amt)+'</p>'+body
+  +(B.busy?'':'<div class="dfoot" style="flex-wrap:wrap"><button class="btn" data-a="plater">Pagar después</button><button class="btn red" data-a="pgo">'+(m==='mp'?'Pagar '+money(x.amt)+' con Mercado Pago':'Ya transferí')+'</button></div><p class="sm mut" style="margin:8px 0 0;text-align:center">Demo: el pago es simulado, no se cobra nada.</p>')+'</div></div>';}
+document.addEventListener('click',function(e){var el=e.target.closest('[data-a]');if(!el||!B||B.step!=='pay')return;var a=el.dataset.a;
+ if(a==='bx'&&e.target!==el)return;
+ if(a==='ppm'){B.pm=el.dataset.id;drawPay();}
+ else if(a==='pcopy'){try{navigator.clipboard.writeText(el.dataset.v);el.textContent='Copiado ✓';}catch(x){}}
+ else if(a==='pgo'){if(B.pm==='mp'){B.busy=1;drawPay();setTimeout(function(){B.busy=0;var res=P.senaPay(B.r.n,'mp');payDone('mp',res);},1600);}else{var res=P.senaPay(B.r.n,'transf');payDone('transf',res);}}
+ else if(a==='plater'||a==='bx'){P.senaPay(B.r.n,'later');payDone('later');}
+ e.stopImmediatePropagation();},true);
 document.addEventListener('click',function(e){var el=e.target.closest('[data-a]');if(!el)return;var a=el.dataset.a;
  if(a==='bx'&&e.target!==el)return;
  if(a==='book'){e.preventDefault();book({svc:el.dataset.svc,br:el.dataset.br,barb:el.dataset.barb});return;}
@@ -183,6 +209,8 @@ document.addEventListener('click',function(e){var el=e.target.closest('[data-a]'
  if(a==='panel'){if(P)P.openPanel();return;}});
 function alertBox(m){$('#dlg').innerHTML='<div class="ov" data-a="bx"><div class="dlg" role="alertdialog" aria-modal="true"><p>'+esc(m)+'</p><div class="dfoot"><button class="btn red" data-a="bclose">Entendido</button></div></div></div>';}
 document.addEventListener('change',function(e){if(e.target.id==='pbr'){pcart={};renderProds();}if(e.target.id==='pdel'){renderProds();if(e.target.checked)setTimeout(function(){$('#pdir').focus();},0);}});
+/* con un diálogo abierto, los botones flotantes de la página de afuera (guía de la demo) no tapan «Siguiente» en el celular */
+(function(){var d=document.getElementById('dlg');if(!d||!window.MutationObserver)return;new MutationObserver(function(){try{window.parent.document.body.classList.toggle('vb-dlg-open',!!d.firstChild);}catch(e){}}).observe(d,{childList:true});})();
 window.VB_KIT={lift:function(){var b=$('#pbar');return b&&!b.hidden?b:null;}};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&B)closeB();});
 window.RAVE_PUB_REFRESH=function(){try{C=P.ctx();render();rwDoc();if(B&&B.step<4)drawB();}catch(e){}};
