@@ -1989,6 +1989,19 @@ W.addEventListener('scroll',()=>{try{pvBar();}catch(e){}},{passive:true});
 function pvInit(){if(typeof posCart!=='function'||typeof pos!=='object'||W.__vbpos2)return;W.__vbpos2=1;const _pc2=posCart;posCart=function(){const r=_pc2.apply(this,arguments);try{pvFix();pvH();pvBar();}catch(e){}return r;};
  setInterval(()=>{try{if(document.getElementById('pcart')){if(!document.querySelector('#pcart>.vbp-lines,#pcart>.vbp-more'))pvFix();pvH();pvBar();}else{pvBar();document.body.classList.remove('vbpos2');}}catch(e){}},700);}
 setTimeout(pvInit,600);setTimeout(pvInit,3000);
+
+/* ---------- 8) V27.49 · mismo orden y mismos nombres en el menú de todas las demos ----------
+   C.nav = {ren:{id:'Nombre'}, sec:{'Sección vieja':'Sección nueva'}, first:{id:true}, home:'inicio', homeFrom:['mddash']}
+   · ren: renombra la opción del menú (lateral y del celular) sin tocar ícono ni contador.
+   · first: sube esa opción al primer lugar de su sección.
+   · home: al entrar al panel se abre en «Resumen» (con «¿Qué querés hacer?»), igual que en las demás demos. */
+const NV=C.nav||null;let nvHome=false;
+function nvTick(){if(!NV)return;
+ if(NV.ren)for(const id in NV.ren)document.querySelectorAll('a[data-ux="'+id+'"] .sp,a[data-id="'+id+'"] .sp').forEach(sp=>{if(sp.textContent!==NV.ren[id])sp.textContent=NV.ren[id];});
+ if(NV.sec)document.querySelectorAll('.ux-sec').forEach(b=>{const sp=b.querySelector('.sp');const t=sp&&sp.textContent.trim();if(t&&NV.sec[t])sp.textContent=NV.sec[t];});
+ if(NV.first)for(const id in NV.first)document.querySelectorAll('#side a[data-ux="'+id+'"]').forEach(a=>{const par=a.parentElement;if(!par)return;const f=[...par.children].find(x=>x.tagName==='A');if(f&&f!==a)par.insertBefore(a,f);});
+ if(NV.home&&!nvHome){const h=location.hash||'';if(/^#panel\//.test(h)){nvHome=true;const cur=h.split('/')[1]||'';if((NV.homeFrom||[]).includes(cur))location.hash='#panel/'+NV.home;}}}
+if(NV){setInterval(nvTick,700);setTimeout(nvTick,300);}
 W.VBCOM.scan=scanOpen;W.VBCOM.scanDeliver=deliver;
 
 
