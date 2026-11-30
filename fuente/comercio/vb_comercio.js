@@ -2002,6 +2002,31 @@ function nvTick(){if(!NV)return;
  if(NV.first)for(const id in NV.first)document.querySelectorAll('#side a[data-ux="'+id+'"]').forEach(a=>{const par=a.parentElement;if(!par)return;const f=[...par.children].find(x=>x.tagName==='A');if(f&&f!==a)par.insertBefore(a,f);});
  if(NV.home&&!nvHome){const h=location.hash||'';if(/^#panel\//.test(h)){nvHome=true;const cur=h.split('/')[1]||'';if((NV.homeFrom||[]).includes(cur))location.hash='#panel/'+NV.home;}}}
 if(NV){setInterval(nvTick,700);setTimeout(nvTick,300);}
+
+/* ---------- 9) V27.49 · la caja de hoy con movimiento (sólo datos de ejemplo) ----------
+   En la demo, la caja abierta arranca a la mañana y las ventas de ejemplo de hoy quedan dentro del turno,
+   así «Gestión de caja» muestra ventas, ticket promedio y efectivo esperado en lugar de todo en cero.
+   Se hace una sola vez por juego de datos de ejemplo (si se reinicia la demo, se vuelve a hacer). Nunca toca ventas reales. */
+function cajaHoy(){if(C.cajaHoy===false)return;try{if(typeof S!=='object'||!S||!Array.isArray(S.sales)||typeof openSess!=='function'||!S.cfg)return;
+ const ss=openSess();if(!ss||ss.closedAt||S.cfg.vbCajaHoy===ss.id)return;
+ const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+ const now=Date.now(),hoy=dk(now),b0=new Date(hoy+'T00:00:00').getTime();let ini=b0+9*3600000;const fin=now-8*60000;
+ if(fin-ini<45*60000){S.cfg.vbCajaHoy=ss.id;return;}/* muy temprano: no se inventa nada */
+ const real=S.sales.some(x=>x.sessId===ss.id&&!x.demo&&!x.acopio);if(real){S.cfg.vbCajaHoy=ss.id;return;}
+ let T=S.sales.filter(x=>x.demo&&dk(x.ts)===hoy&&x.status!=='anulada');
+ const want=Math.max(6,Math.min(14,Math.round((fin-ini)/3600000*1.6)));
+ if(T.length<want){const pool=S.sales.filter(x=>x.demo&&x.status!=='anulada'&&dk(x.ts)<hoy&&x.items&&x.items.length).slice(-60);let q=0;
+  for(let k=0;T.length<want&&k<pool.length*2;k++){const src=pool[(k*7)%pool.length];if(!src)break;const o=JSON.parse(JSON.stringify(src));o.id='hy'+(q++)+'_'+hoy.replace(/-/g,'');delete o.arca;delete o.cae;o.demo=true;T.push(o);S.sales.push(o);}}
+ T.sort((a,b)=>a.ts-b.ts);T.forEach((x,k)=>{x.ts=ini+Math.round((k+0.5)/T.length*(fin-ini));x.sessId=ss.id;x.caja=ss.caja||x.caja||1;});
+ if(!ss.demoOpenedAt){ss.demoOpenedAt=ss.openedAt;}ss.openedAt=Math.min(ss.openedAt,ini-25*60000);
+ if(Array.isArray(S.movs)&&Array.isArray(S.rubros)&&!S.movs.some(m=>m.sessId===ss.id)){const R=S.rubros.filter(r=>r.kind!=='msec');const rC=R.find(r=>r.kind==='cobr'),rI=rC||R.find(r=>/vari|otro|general/i.test(r.name)&&r.kind!=='shared')||R.find(r=>r.kind!=='shared')||R[0],rE=R.find(r=>r.kind==='shared')||R.find(r=>r.kind!=='cobr')||R[0];
+  const mk=(type,r,concept,amt,f)=>r&&S.movs.push({id:'dm'+type+ss.id,ts:Math.round(ini+(fin-ini)*f),sessId:ss.id,type,rubro:r.id,rubroName:r.name,concept,amount:amt,user:ss.openedBy||'ADMIN',demo:true});
+  mk('ingreso',rI,rC?'Cobro de cuenta corriente en efectivo (ejemplo)':'Cambio para la caja (ejemplo)',2000000,.08);mk('egreso',rE,'Bolsas, rollos de ticket y limpieza (ejemplo)',850000,.55);}
+ const cnt={};S.sales.filter(x=>x.demo&&/^\d+-\d+$/.test(x.n||'')).sort((a,b)=>a.ts-b.ts).forEach(x=>{const c=String(x.caja||1);cnt[c]=(cnt[c]||0)+1;x.n=c+'-'+cnt[c];});
+ S.cfg.vbCajaHoy=ss.id;try{save();}catch(e){}try{typeof render==='function'&&/caja|inicio/.test(location.hash)&&render();}catch(e){}
+}catch(e){}}
+setInterval(cajaHoy,1500);setTimeout(cajaHoy,900);
+(function(){const st=document.createElement('style');st.id='vbg-ux';st.textContent='@media(max-width:900px){.rtabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.rtabs>*{flex:0 0 auto}.tw{-webkit-overflow-scrolling:touch}}';(document.head||document.documentElement).appendChild(st);})();
 W.VBCOM.scan=scanOpen;W.VBCOM.scanDeliver=deliver;
 
 
