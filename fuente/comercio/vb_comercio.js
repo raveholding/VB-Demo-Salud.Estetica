@@ -1791,6 +1791,71 @@ function panTick(){let adm=false;try{adm=T.admin?!!T.admin():false;}catch(e){}co
  if(adm)poll();}
 if(T.admin){setInterval(panTick,1500);setTimeout(panTick,600);}
 W.VBCOM.track=track;
+/* ---------- 5) escanear con el celular en cualquier pantalla (código de barras o QR) ----------
+   Botón «📷» en el panel: escanea y escribe el código en el campo que estabas usando (búsqueda de productos, Vender, stock,
+   DNI, patente, cupón, tarjeta del club…) y lo confirma con Enter. Si no había un campo elegido, usa el buscador de la pantalla.
+   Usa el lector del navegador (Chrome/Android); en iPhone carga un lector alternativo. */
+const SC=C.scan||{};
+const SC_CSS=`#vbs-fab{position:fixed;right:var(--vbc-r,14px);bottom:calc(var(--vbc-bm,200px) + 58px);z-index:2147482000;display:none;width:52px;height:52px;border-radius:50%;border:0;background:#16181d;color:#fff;font-size:24px;box-shadow:0 8px 22px rgba(0,0,0,.3);cursor:pointer}
+#vbs-fab.on{display:block}
+@media(min-width:901px){#vbs-fab{bottom:calc(var(--vbc-b,150px) + 58px)}}
+.vbs-ov{position:fixed;inset:0;z-index:2147483100;background:#000;display:flex;flex-direction:column;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
+.vbs-ov video{flex:1;width:100%;object-fit:cover;background:#000;min-height:0}
+.vbs-frame{position:absolute;left:50%;top:42%;width:min(78vw,340px);height:min(46vw,200px);transform:translate(-50%,-50%);border:3px solid #fff;border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);pointer-events:none}
+.vbs-frame::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:2px;background:#ff3b30;box-shadow:0 0 10px #ff3b30;animation:vbsL 1.6s ease-in-out infinite}
+@keyframes vbsL{0%,100%{transform:translateY(-60px)}50%{transform:translateY(60px)}}
+.vbs-top{position:absolute;left:0;right:0;top:0;padding:14px 16px;display:flex;align-items:center;gap:10px;background:linear-gradient(#000a,#0000)}
+.vbs-top b{flex:1;font-size:16px}.vbs-top button,.vbs-bot button{min-height:46px;min-width:46px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;font:700 15px inherit;cursor:pointer;padding:0 14px}
+.vbs-bot{padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;background:#111}
+.vbs-bot input{flex:1;min-width:0;min-height:46px;border-radius:12px;border:0;padding:0 12px;font:16px inherit;color:#111;background:#fff}
+.vbs-msg{position:absolute;left:0;right:0;bottom:84px;text-align:center;padding:0 16px;text-shadow:0 1px 4px #000}
+.vbs-ok{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483101;background:#0f9d58;color:#fff;padding:10px 16px;border-radius:999px;font:700 14px system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.3)}`;
+let lastField=null,lastAt=0;
+const fieldOK=el=>el&&el.tagName==='INPUT'&&!/^(password|checkbox|radio|file|range|color|date|time|datetime-local|month|week|hidden|submit|button)$/i.test(el.type||'')&&!el.closest('.vbarr,.vbs-ov,#vbc-pan')&&!el.readOnly&&!el.disabled;
+document.addEventListener('focusin',e=>{if(fieldOK(e.target)){lastField=e.target;lastAt=Date.now();}},true);
+const visible=el=>el&&el.isConnected&&(el.offsetParent!==null||el.getClientRects().length>0);
+function scanTarget(){if(lastField&&visible(lastField)&&Date.now()-lastAt<120000)return lastField;
+ try{if(SC.target){const t=SC.target();if(t)return t;}}catch(e){}
+ const q=[...document.querySelectorAll('input[type=search],input[placeholder*="uscar"],input[placeholder*="ódigo"],input[placeholder*="odigo"],input[placeholder*="atente"],input[placeholder*="ocumento"],input[placeholder*="DNI"],input[placeholder*="ocio"],input[placeholder*="icket"],input[placeholder*="CUIT"],input[placeholder*="SKU"],input[aria-label*="uscar"]')].filter(x=>visible(x)&&fieldOK(x)&&!x.closest('#side,nav,[role=navigation]'));
+ return q[0]||null;}
+function deliver(code){const t=scanTarget();code=String(code).trim();
+ const ok=document.createElement('div');ok.className='vbs-ok';ok.textContent='✅ Leído: '+code;document.body.appendChild(ok);setTimeout(()=>ok.remove(),2200);
+ try{navigator.vibrate&&navigator.vibrate(80);}catch(e){}chime&&chime();
+ if(SC.handle){try{if(SC.handle(code,t)===true)return;}catch(e){}}
+ if(!t){try{navigator.clipboard&&navigator.clipboard.writeText(code).catch(()=>{});}catch(e){}toast('<span class="ic">📋</span><div><b>Código leído: '+esc(code)+'</b><div>Tocá el campo donde va y volvé a escanear, o pegalo.</div></div>','wait',6000);return;}
+ t.focus();const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;set.call(t,code);
+ t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));
+ setTimeout(()=>{['keydown','keypress','keyup'].forEach(ty=>t.dispatchEvent(new KeyboardEvent(ty,{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true})));},60);}
+function loadZX(){return new Promise((res,rej)=>{if(W.ZXing)return res(W.ZXing);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21/umd/index.min.js';s.onload=()=>W.ZXing?res(W.ZXing):rej();s.onerror=rej;document.head.appendChild(s);});}
+async function scanOpen(){if(!document.getElementById('vbs-css')){const st=document.createElement('style');st.id='vbs-css';st.textContent=SC_CSS;document.head.appendChild(st);}
+ const tgt=scanTarget();const ov=document.createElement('div');ov.className='vbs-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Escanear código');
+ ov.innerHTML='<video playsinline muted autoplay></video><div class="vbs-frame" aria-hidden="true"></div><div class="vbs-top"><b>📷 Escanear código'+(tgt&&(tgt.placeholder||tgt.getAttribute('aria-label'))?' · '+esc((tgt.getAttribute('aria-label')||tgt.placeholder).slice(0,40)):'')+'</b><button type="button" data-torch="1" title="Linterna" style="display:none">🔦</button><button type="button" data-x="1" aria-label="Cerrar">✕</button></div><p class="vbs-msg">Apuntá al código de barras o al QR. Se lee solo.</p><div class="vbs-bot"><input inputmode="text" placeholder="…o escribilo acá" aria-label="Código"><button type="button" data-man="1">Usar</button></div>';
+ document.body.appendChild(ov);const v=ov.querySelector('video'),msg=ov.querySelector('.vbs-msg');let stream=null,done=false,timer=null,zr=null;
+ const stop=()=>{done=true;clearInterval(timer);try{zr&&zr.reset();}catch(e){}if(stream)stream.getTracks().forEach(t=>t.stop());ov.remove();};
+ const got=c=>{if(done||!c)return;stop();deliver(c);};
+ ov.addEventListener('click',e=>{if(e.target.closest('[data-x]'))stop();else if(e.target.closest('[data-man]')){const c=ov.querySelector('.vbs-bot input').value;if(c.trim())got(c);}
+  else if(e.target.closest('[data-torch]')&&stream){const tr=stream.getVideoTracks()[0];const on=!tr.__t;tr.applyConstraints({advanced:[{torch:on}]}).then(()=>{tr.__t=on;}).catch(()=>{});}});
+ ov.querySelector('.vbs-bot input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ov.querySelector('[data-man]').click();}});
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='Este navegador no permite usar la cámara: escribí el código abajo.';return;}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});}
+ catch(e){msg.textContent='No pudimos abrir la cámara. Revisá el permiso de cámara del sitio (candado de la barra de direcciones) o escribí el código abajo.';return;}
+ if(done){stream.getTracks().forEach(t=>t.stop());return;}
+ v.srcObject=stream;try{await v.play();}catch(e){}
+ try{const tr=stream.getVideoTracks()[0];const cap=tr.getCapabilities&&tr.getCapabilities();if(cap&&cap.torch)ov.querySelector('[data-torch]').style.display='';}catch(e){}
+ let det=null;
+ if('BarcodeDetector' in W){try{let fm=['qr_code','ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','itf','codabar','data_matrix','pdf417','aztec'];try{const sup=await BarcodeDetector.getSupportedFormats();if(sup&&sup.length)fm=fm.filter(f=>sup.includes(f));}catch(e){}det=new BarcodeDetector({formats:fm});}catch(e){det=null;}}
+ if(det){timer=setInterval(async()=>{if(done||v.readyState<2)return;try{const r=await det.detect(v);if(r&&r[0])got(r[0].rawValue);}catch(e){}},180);return;}
+ try{const Z=await loadZX();if(done)return;zr=new Z.BrowserMultiFormatReader();zr.decodeFromStream(stream,v,(r)=>{if(r)got(r.getText());});}
+ catch(e){msg.textContent='Tu navegador no lee códigos con la cámara sin conexión. Escribí el código abajo o usá un lector USB.';}}
+function scanTick(){let adm=false;try{adm=T.admin?!!T.admin():false;}catch(e){}if(SC.off)adm=false;
+ let f=document.getElementById('vbs-fab');
+ if(adm&&!f){if(!document.getElementById('vbs-css')){const st=document.createElement('style');st.id='vbs-css';st.textContent=SC_CSS;document.head.appendChild(st);}
+  f=document.createElement('button');f.id='vbs-fab';f.type='button';f.title='Escanear código de barras o QR con la cámara';f.setAttribute('aria-label','Escanear con la cámara');f.textContent='📷';
+  f.addEventListener('pointerdown',e=>e.preventDefault());f.addEventListener('click',scanOpen);document.body.appendChild(f);}
+ if(f){const mob=W.matchMedia('(pointer:coarse)').matches||W.innerWidth<=900||SC.always;f.classList.toggle('on',adm&&mob);}}
+if(T.admin){setInterval(scanTick,1500);setTimeout(scanTick,700);}
+W.VBCOM.scan=scanOpen;W.VBCOM.scanDeliver=deliver;
+
 
 /* ---------- 4) vender fraccionado (Vender del Sistema VB) ---------- */
 function fracInit(){if(typeof lineEdit!=='function'||typeof pos!=='object'||typeof posCart!=='function'||W.__vbfrac)return;W.__vbfrac=1;

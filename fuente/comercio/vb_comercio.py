@@ -7,6 +7,10 @@ H=os.path.dirname(os.path.abspath(__file__))
 p=sys.argv[1];s=open(p,encoding='utf8').read()
 js=open(os.path.join(H,'vb_comercio_cfg.js'),encoding='utf8').read()+'\n'+open(os.path.join(H,'vb_comercio.js'),encoding='utf8').read()
 js=js.replace('</script','<\\/script')
+# V27.47 · sin control de edad ni horario de alcohol en las demos (solo AlmacenRAVE lo usa). Para mantenerlo: VB_EDAD=1
+if os.environ.get('VB_EDAD')!='1':
+    for x,y in (('enabled:!window.RAVE_NORESTR','enabled:false&&!window.RAVE_NORESTR'),('if(window.RAVE_NORESTR){','if(true||window.RAVE_NORESTR){'),('window.RAVE_NORESTR||!window.RAVE_ALC','true||window.RAVE_NORESTR||!window.RAVE_ALC')):
+        if y not in s: s=s.replace(x,y)
 a='<script id="vb-comercio">'
 while a in s:
     i=s.find(a);j=s.find('</script>',i)+9;s=s[:i]+s[j:]
