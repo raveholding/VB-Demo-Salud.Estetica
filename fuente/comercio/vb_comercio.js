@@ -1852,8 +1852,52 @@ function scanTick(){let adm=false;try{adm=T.admin?!!T.admin():false;}catch(e){}i
  if(adm&&!f){if(!document.getElementById('vbs-css')){const st=document.createElement('style');st.id='vbs-css';st.textContent=SC_CSS;document.head.appendChild(st);}
   f=document.createElement('button');f.id='vbs-fab';f.type='button';f.title='Escanear código de barras o QR con la cámara';f.setAttribute('aria-label','Escanear con la cámara');f.textContent='📷';
   f.addEventListener('pointerdown',e=>e.preventDefault());f.addEventListener('click',scanOpen);document.body.appendChild(f);}
- if(f){const mob=W.matchMedia('(pointer:coarse)').matches||W.innerWidth<=900||SC.always;f.classList.toggle('on',adm&&mob);}}
+ if(f){const mob=W.matchMedia('(pointer:coarse)').matches||W.innerWidth<=900||!!SC.always;f.classList.toggle('on',adm&&mob);}}
 if(T.admin){setInterval(scanTick,1500);setTimeout(scanTick,700);}
+
+/* ---------- 6) V27.49 · botones flotantes ordenados (una sola columna, nunca encima de un diálogo) ----------
+   Junta Escanear 📷, Cobros 💸, «Cómo probar la demo» 💡 y el Asistente propio de la demo en una columna abajo a la derecha,
+   por encima de la barra inferior del celular. En el celular son botones redondos de 44 px con su ícono.
+   Se esconden mientras hay un diálogo abierto y mientras se desplaza la pantalla (vuelven solos al soltar),
+   y la página deja espacio abajo para que nada quede tapado al final. */
+const DK_IDS=['vbinst','aiFab','vbg-pill','vbc-fab','vbs-fab'];/* de abajo hacia arriba */
+const DK_IC={'vbg-pill':'💡','vbc-fab':'💸','aiFab':'✨'};
+const DK_CSS=`.vbd-mini{width:44px!important;height:44px!important;min-height:44px!important;min-width:44px!important;padding:0!important;border-radius:50%!important;overflow:hidden!important;white-space:nowrap!important;font-size:0!important;gap:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;position:fixed!important}
+.vbd-mini::before{content:attr(data-vbd-ic);font-size:20px;line-height:1}
+.vbd-mini>*{display:none!important}.vbd-mini#vbc-fab>.b:not(:empty){display:inline-grid!important;position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;font-size:11px}
+#vbs-fab.vbd-mini::before{content:none}#vbs-fab.vbd-mini{font-size:22px!important}
+.vbd-hide{opacity:0!important;pointer-events:none!important;transform:scale(.85)!important}
+.vbd-item{transition:opacity .18s ease,transform .18s ease,bottom .18s ease!important}
+@media (prefers-reduced-motion:reduce){.vbd-item{transition:none!important}}`;
+let dkScrollT=0,dkScrolling=false;
+function dkModal(){/* hay un diálogo, una hoja o el escáner abiertos */
+ const q=document.querySelectorAll('[role=dialog],[aria-modal=true],.modal,.ov,.overlay,.drawer,.sheet,.vbs-ov,#vbz-ov,#vbarr-ov,.vbarr,dialog[open]');
+ for(const e of q){if(e.closest('#vbc-pan'))continue;const st=getComputedStyle(e);if(st.display==='none'||st.visibility==='hidden'||+st.opacity<0.05)continue;const r=e.getBoundingClientRect();if(r.width>200&&r.height>150)return true;}return false;}
+let dkBaseV=0,dkBaseAt=0,dkBaseKey='';
+function dkBase(){/* altura de lo fijo de abajo en el celular: barra de pestañas y barra de «Ver ticket y cobrar» */
+ const key=location.hash+'|'+innerWidth+'x'+innerHeight;if(key===dkBaseKey&&Date.now()-dkBaseAt<2500)return dkBaseV;
+ const H=innerHeight,Wd=innerWidth;let b=0;
+ for(const e of document.querySelectorAll('body *')){if(e.closest('#vbc-pan,.vbd-item'))continue;const r=e.getBoundingClientRect();if(r.width<Wd*.6||r.height<20||r.height>220||r.top<H*.55||r.bottom>H+2||r.bottom<H-260)continue;
+  const st=getComputedStyle(e);if(st.position!=='fixed'&&st.position!=='sticky')continue;if(st.display==='none'||st.visibility==='hidden'||+st.opacity<0.05)continue;b=Math.max(b,H-r.top);}
+ dkBaseV=b;dkBaseAt=Date.now();dkBaseKey=key;return b;}
+function dkTick(){
+ if(!document.getElementById('vbd-css')){const st=document.createElement('style');st.id='vbd-css';st.textContent=DK_CSS;document.head.appendChild(st);}
+ const mob=W.innerWidth<=900,modal=dkModal();
+ const els=DK_IDS.map(id=>document.getElementById(id)).filter(e=>{if(!e)return false;e.classList.remove('vbd-mini');const st=getComputedStyle(e);return st.display!=='none'&&st.visibility!=='hidden'&&st.position==='fixed';});
+ let y=dkBase()+(mob?12:18);const gap=mob?10:12;let tot=0;
+ for(const e of els){e.classList.add('vbd-item');
+  const mini=mob&&e.id!=='vbs-fab'?true:false;
+  if(mob&&DK_IC[e.id]){e.setAttribute('data-vbd-ic',DK_IC[e.id]);e.classList.toggle('vbd-mini',mini);}else e.classList.remove('vbd-mini');
+  if(e.id==='vbs-fab'&&mob)e.classList.add('vbd-mini');
+  e.style.setProperty('right',(mob?12:18)+'px','important');e.style.setProperty('left','auto','important');e.style.setProperty('bottom',y+'px','important');
+  e.style.setProperty('z-index','2147482000','important');
+  const h=e.getBoundingClientRect().height||44;y+=h+gap;tot+=h+gap;
+  e.classList.toggle('vbd-hide',modal||(mob&&dkScrolling));}
+ /* espacio al final de la página para que el último contenido no quede debajo de los botones */
+ const need=mob&&els.length?Math.min(170,tot)+'px':'';
+ if(document.body.dataset.vbdPad!==need){document.body.dataset.vbdPad=need;document.body.style.setProperty('padding-bottom',need?`calc(${need} + env(safe-area-inset-bottom,0px))`:'');}}
+W.addEventListener('scroll',()=>{if(W.innerWidth>900)return;dkScrolling=true;clearTimeout(dkScrollT);dkTick();dkScrollT=setTimeout(()=>{dkScrolling=false;dkTick();},900);},{passive:true,capture:true});
+W.addEventListener('resize',dkTick);setInterval(dkTick,600);setTimeout(dkTick,800);
 W.VBCOM.scan=scanOpen;W.VBCOM.scanDeliver=deliver;
 
 
