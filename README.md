@@ -111,3 +111,6 @@ Desarrollado por **VINCULAR BUSINESS** · Celular (387) 4484132 · https://www.v
 ## V27.60 · Rediseño como las demás demos (01/12/2026)
 - Mismo rediseño de pantallas que Almacén RAVE y el resto de las demos (Inventario, Caja, Mermas, tarjetas en el celular, ayudas plegadas) y Vender con «Más vendidos» y tarjetas con foto.
 - Se agrega con `python3 tools/vb_diseno.py index.html`.
+
+## Apariencia (01/12/2026)
+- El botón de tema de arriba abre **Apariencia**: Claro / Oscuro / Sistema con interruptores y **Tamaño de letra** Pequeña / Mediana / Grande. Se guarda en cada equipo.

@@ -14120,5 +14120,18 @@ if(typeof themeCardHtml==='function'&&typeof themePref==='function'){
  if(typeof A!=='undefined'&&A.themeSet){const _ts=A.themeSet;A.themeSet=function(){const r=_ts.apply(this,arguments);try{const p=themePref();document.querySelectorAll('.vb-sw[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===p)));}catch(e){}return r;};}
 }
 })();
+/* >>> p41b-apariencia-modal.js */
+/* Bases sin tarjeta de Apariencia (núcleo anterior): el botón de tema abre «Apariencia» con interruptores y tamaño de letra. */
+(function(){if(typeof themeCardHtml==='function'||typeof themePref!=='function'||typeof A==='undefined'||!A.themeCycle||typeof modal!=='function')return;
+ const m=/setItem\('([^']+)'/.exec(String(A.themeCycle));const KEY=m?m[1]:'rave.theme';
+ const L={light:'Claro',dark:'Oscuro',auto:'Sistema'},FZL=['Pequeña','Mediana','Grande'];
+ const fz=()=>{try{const v=localStorage.getItem('vb.fz');return v==='0'?0:v==='2'?2:1;}catch(e){return 1;}};
+ const body=()=>{const p=themePref(),f=fz();return `<div class="vb-apar"><div class="vb-ap-row"><span class="vb-ap-k">Tema</span><div class="vb-sw-g" role="group" aria-label="Tema del panel">${['light','dark','auto'].map(k=>`<button type="button" class="vb-sw vb-sw-${k}" data-act="vbTh" data-t="${k}" aria-pressed="${p===k}"><i aria-hidden="true"></i><span>${L[k]}</span></button>`).join('')}</div></div>
+ <div class="vb-ap-row"><label class="vb-ap-k" for="vb-fz">Tamaño de letra</label><div class="vb-fz"><input type="range" id="vb-fz" min="0" max="2" step="1" value="${f}" aria-valuetext="${FZL[f]}"><div class="vb-fz-l">${FZL.map((t,i)=>`<span${i===f?' aria-current="true"':''}>${t}</span>`).join('')}</div></div></div>
+ <p class="sm mut" style="margin:.3rem 0 0">Se guarda en <b>este equipo</b>: cada computadora o celular puede tener el suyo. «Sistema» sigue al modo claro u oscuro del equipo.</p></div>`;};
+ A.themeCycle=()=>modal('Apariencia',body(),{ok:false,cancelText:'Listo'});
+ A.vbTh=el=>{const n=el.dataset.t;try{localStorage.setItem(KEY,n);}catch(e){}themeApply();document.querySelectorAll('.vb-sw[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===n)));
+  try{const tb=document.querySelector('[data-act="themeCycle"]');if(tb&&typeof themeBtn==='function'){const w=document.createElement('div');w.innerHTML=themeBtn();tb.replaceWith(w.firstElementChild);}}catch(e){}};
+})();
 </script>
 </body></html>
