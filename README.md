@@ -103,3 +103,7 @@ Desarrollado por **VINCULAR BUSINESS** · Celular (387) 4484132 · https://www.v
 
 ## V27.49 · Productos sin foto con ícono
 - En Vender, los productos que no tienen foto muestran un **ícono del producto sobre un color suave** (🧉 yerba, 🍷 vino, ⌚ reloj, 🧢 gorra…) en lugar del carrito gris. Si no hay ícono para ese producto, va la inicial. Es sólo visual: no cambia los datos.
+
+## V27.59 · Fotos en el ticket y Apariencia (01/12/2026)
+- En Vender, cada línea del ticket muestra la foto del producto (o su inicial si todavía no tiene foto).
+- Configuración → Apariencia: Claro / Oscuro / Sistema con interruptores y «Tamaño de letra» Pequeña / Mediana / Grande (se guarda en cada equipo).
