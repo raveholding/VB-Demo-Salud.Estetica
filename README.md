@@ -107,3 +107,7 @@ Desarrollado por **VINCULAR BUSINESS** · Celular (387) 4484132 · https://www.v
 ## V27.59 · Fotos en el ticket y Apariencia (01/12/2026)
 - En Vender, cada línea del ticket muestra la foto del producto (o su inicial si todavía no tiene foto).
 - Configuración → Apariencia: Claro / Oscuro / Sistema con interruptores y «Tamaño de letra» Pequeña / Mediana / Grande (se guarda en cada equipo).
+
+## V27.60 · Rediseño como las demás demos (01/12/2026)
+- Mismo rediseño de pantallas que Almacén RAVE y el resto de las demos (Inventario, Caja, Mermas, tarjetas en el celular, ayudas plegadas) y Vender con «Más vendidos» y tarjetas con foto.
+- Se agrega con `python3 tools/vb_diseno.py index.html`.
