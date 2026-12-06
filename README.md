@@ -114,3 +114,9 @@ Desarrollado por **VINCULAR BUSINESS** · Celular (387) 4484132 · https://www.v
 
 ## Apariencia (01/12/2026)
 - El botón de tema de arriba abre **Apariencia**: Claro / Oscuro / Sistema con interruptores y **Tamaño de letra** Pequeña / Mediana / Grande. Se guarda en cada equipo.
+
+## V27.64 · estética final de Vincular Business (06/12/2026)
+- Diseño negro y naranja como el Punto de Venta gratis y AlmacenRAVE; Configuración con secciones a la izquierda y filas con interruptores.
+- **Funciones que se prenden y apagan** (Configuración → Funciones): cobros digitales, recargos y descuentos por medio de pago, fiado y cuenta corriente y huella.
+- Plan VB Crecer; el asistente de voz e IA queda para VB Total.
+- Se aplica con `python3 <AlmacenRAVE>/tools/demos/vb_final.py mayorista index.html` (idempotente).
