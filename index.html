@@ -10501,7 +10501,7 @@ const R={
   cats:['Tatuajes y piercing','Cuidado del tatuaje','Joyería de titanio','Higiene','Merch y regalos'],
   prod:[['Crema cicatrizante','Para las primeras semanas.'],['Film protector','Segunda piel transpirable.'],['Jabón neutro','Limpieza sin perfume.'],['Protector solar para tatuajes','Cuida el color.'],['Manteca hidratante','Mantenimiento diario.'],['Aro de titanio para lóbulo','Hipoalergénico.'],['Barbell de titanio','Para cartílago.'],['Argolla clicker','Varias medidas.'],['Septum','Titanio grado implante.'],['Labret','Rosca interna.'],['Solución salina','Limpieza del piercing.'],['Gasas estériles','Sobre individual.'],['Spray limpiador','Sin alcohol.'],['Remera del estudio','Algodón.'],['Gorra del estudio','Bordada.'],['Gift card de tatuaje','Regalá una sesión.'],['Stickers flash','Diseños del estudio.']],
   staff:[['Martín Ferreyra','Tincho','Realismo'],['Nicolás Paz','Nico','Old school'],['Tomás Gutiérrez','Tomi','Fine line'],['Brenda Sosa','Bren','Piercing'],['Lucas Medina','Luki','Black work'],['Florencia Ruiz','Flor','Acuarela'],['Kevin Ortiz','Kevo','Lettering'],['Sofía Vera','Sofi','Piercing y fine line']]}};
-const RK=()=>{const d=window.VB_MED?'medico':'estetica'; /* la demo abre como spa y estética, no como barbería */const k=(S.cfg&&S.cfg.bcRub)||d;return R[k]?k:(R[d]?d:Object.keys(R)[0]);};
+const RK=()=>{const d=window.VB_MED?'medico':'estetica'; /* la demo abre como spa y estética, no como barbería */if(!window.__vbr0){window.__vbr0=1;try{const m=(location.search+location.hash).match(/rubro=(\w+)/);if(m&&R[m[1]]){S.cfg=S.cfg||{};S.cfg.bcRub=m[1];}}catch(e){}}const k=(S.cfg&&S.cfg.bcRub)||d;return R[k]?k:(R[d]?d:Object.keys(R)[0]);};
 const RP=()=>R[RK()];
 window.bcRub=RK;
 /* ---------- palabras ---------- */
