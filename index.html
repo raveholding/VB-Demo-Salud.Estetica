@@ -10501,7 +10501,7 @@ const R={
   cats:['Tatuajes y piercing','Cuidado del tatuaje','Joyería de titanio','Higiene','Merch y regalos'],
   prod:[['Crema cicatrizante','Para las primeras semanas.'],['Film protector','Segunda piel transpirable.'],['Jabón neutro','Limpieza sin perfume.'],['Protector solar para tatuajes','Cuida el color.'],['Manteca hidratante','Mantenimiento diario.'],['Aro de titanio para lóbulo','Hipoalergénico.'],['Barbell de titanio','Para cartílago.'],['Argolla clicker','Varias medidas.'],['Septum','Titanio grado implante.'],['Labret','Rosca interna.'],['Solución salina','Limpieza del piercing.'],['Gasas estériles','Sobre individual.'],['Spray limpiador','Sin alcohol.'],['Remera del estudio','Algodón.'],['Gorra del estudio','Bordada.'],['Gift card de tatuaje','Regalá una sesión.'],['Stickers flash','Diseños del estudio.']],
   staff:[['Martín Ferreyra','Tincho','Realismo'],['Nicolás Paz','Nico','Old school'],['Tomás Gutiérrez','Tomi','Fine line'],['Brenda Sosa','Bren','Piercing'],['Lucas Medina','Luki','Black work'],['Florencia Ruiz','Flor','Acuarela'],['Kevin Ortiz','Kevo','Lettering'],['Sofía Vera','Sofi','Piercing y fine line']]}};
-const RK=()=>{const d=window.VB_MED?'medico':'estetica'; /* la demo abre como spa y estética, no como barbería */if(!window.__vbr0){window.__vbr0=1;try{const m=(location.search+location.hash).match(/rubro=(\w+)/);if(m&&R[m[1]]){S.cfg=S.cfg||{};S.cfg.bcRub=m[1];}}catch(e){}}const k=(S.cfg&&S.cfg.bcRub)||d;return R[k]?k:(R[d]?d:Object.keys(R)[0]);};
+const RK=()=>{const d=window.VB_MED?'medico':'estetica'; /* la demo abre como spa y estética, no como barbería */const k=(S.cfg&&S.cfg.bcRub)||d;return R[k]?k:(R[d]?d:Object.keys(R)[0]);};
 const RP=()=>R[RK()];
 window.bcRub=RK;
 /* ---------- palabras ---------- */
@@ -11550,7 +11550,7 @@ td .vb-ib{width:34px;height:34px}.vb-ck{width:2.2rem;text-align:center}.vb-ck in
 #vbg-box h2{margin:0 0 4px;font-size:19px}#vbg-box p.s{margin:0 0 10px;color:#555;font-size:13.5px}#vbg-box ol{margin:0 0 14px;padding-left:20px}#vbg-box li{margin:6px 0}
 #vbg-box .r{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}#vbg-box button{border:1px solid #ddd;background:#fff;color:#111;border-radius:10px;padding:9px 14px;font:600 14px/1.2 inherit;cursor:pointer;min-height:40px}
 #vbg-box button.p{background:#FF7A1A;border-color:#FF7A1A;color:#111}
-@media print{#vbg-pill,#vbg-ov{display:none!important}}</style><script>(function(){var G={"rubro": "spa, estética, barberías y tatuajes", "pasos": ["Entrá: «Acceso», usuario <b>Administrador</b>, PIN <b>1111</b>.", "En <b>Configuración → Rubro del local</b> elegí spa, peluquería, uñas, tatuajes o barbería: cambian los servicios, las fichas y los textos.", "Recorré Agenda, Mi día y Clientes. Los módulos que no usás se apagan en Configuración.", "<b>Ver menú público</b> muestra el turnero que ve tu cliente."], "cfg": "#panel/config", "acc": "#acceso"},K='vbg.estetica';
+@media print{#vbg-pill,#vbg-ov{display:none!important}}</style><script>(function(){var G={"rubro": "spa, estética, barberías y tatuajes", "pasos": ["Entrá: «Acceso», usuario <b>Administrador</b>, PIN <b>1111</b>.", "En <b>Configuración → Rubro del local</b> elegí spa, peluquería, uñas, tatuajes o barbería: cambian los servicios, las fichas y los textos.", "Recorré Agenda, Mi día y Clientes. Los módulos que no usás se apagan en Configuración.", "<b>Ver menú público</b> muestra el turnero que ve tu cliente."], "cfg": "#panel/config", "acc": "#acceso"},K='vbg.estetica';try{var _m=(location.search+location.hash).match(/rubro=(\w+)/),_N={estetica:'spa y estética',peluqueria:'peluquería',barberia:'barbería',unas:'uñas y pestañas',tatuajes:'tatuajes y piercing'};if(_m&&_N[_m[1]]){G.rubro=_N[_m[1]];G.pasos[1]='La demo ya está armada para <b>'+_N[_m[1]]+'</b>: servicios, equipo, fichas y turnero. Si querés ver otro rubro, cambialo en <b>Configuración → Rubro del local</b>.';}else{G.rubro='spa, estética, peluquería, uñas y tatuajes';}}catch(e){}
 function el(t,a,h){var e=document.createElement(t);for(var x in a)e.setAttribute(x,a[x]);if(h!=null)e.innerHTML=h;return e;}
 function open(){ov.hidden=false;var b=ov.querySelector('button.p')||ov.querySelector('button');b&&b.focus();try{localStorage.setItem(K,'1');}catch(e){}}
 function close(){ov.hidden=true;pill.focus();}
@@ -15469,4 +15469,7 @@ if(typeof uxTabs==='function'){const _ut=uxTabs;
 })();
 
 </script>
-</body></html>
+<script>/* VB: abrir la demo con el rubro elegido en la web (?rubro=) */(function(){var m=(location.search+location.hash).match(/rubro=(\w+)/);if(!m)return;var want=m[1],n=0;
+var iv=setInterval(function(){n++;try{if(typeof S==='object'&&S&&S.cfg&&typeof window.bcRubApply==='function'&&typeof window.bcRub==='function'){clearInterval(iv);
+if(window.bcRub()!==want){S.cfg.bcRub=want;if(window.bcRub()===want){window.bcRubApply();try{if(typeof pubRefresh==='function')pubRefresh();}catch(e){}try{if(typeof paintHead==='function')paintHead();}catch(e){}try{if(typeof rerender==='function')rerender();}catch(e){}try{var L=document.getElementById('login');if(L&&!L.hidden&&typeof showLogin==='function')showLogin();}catch(e){}}}
+}}catch(e){}if(n>100)clearInterval(iv);},100);})();</script></body></html>
