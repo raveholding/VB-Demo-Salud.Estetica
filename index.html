@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Salud y Estética Demo · Demo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23242220'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23c9963e' font-family='Georgia,serif' font-weight='700'%3ER%3C/text%3E%3C/svg%3E">
-<script>window.RAVE_BUILD={"ver": "2026-12-20 16:19 UTC", "variant": "demo", "db": "vb-demo-vb-demo-salud-estetica-v2", "publicUrl": "https://raveholding.github.io/vb-demo-salud.estetica/", "profile": "kini", "capas": ["salud"]};window.RAVE_CLOUD={"url": "", "key": "", "slug": ""};(function(){/* V27.6 · Cada demo guarda lo suyo: todas comparten raveholding.github.io y sin esto se mezclan datos entre demos (y con un sistema real abierto en el mismo navegador). */var B=window.RAVE_BUILD;if(!B||B.variant!=='demo'||window.__vbNS)return;var ns=window.__vbNS=B.db+'|';try{var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem,P=function(st,x){x=String(x);return st===window.localStorage&&x.indexOf(ns)!==0?ns+x:x};S.getItem=function(x){return g.call(this,P(this,x))};S.setItem=function(x,v){return s.call(this,P(this,x),v)};S.removeItem=function(x){return r.call(this,P(this,x))};}catch(e){}try{var I=window.indexedDB,o=I.open.bind(I),d=I.deleteDatabase.bind(I),N=function(n){n=String(n);return n===B.db||n.indexOf(ns)===0?n:ns+n};I.open=function(n,v){return v===undefined?o(N(n)):o(N(n),v)};I.deleteDatabase=function(n){return d(N(n))};}catch(e){}try{var BC=window.BroadcastChannel;if(BC){var W=function(n){return new BC(ns+n)};W.prototype=BC.prototype;window.BroadcastChannel=W;}}catch(e){}})();(function(){/* V27.6 · Reiniciar demo: borra SÓLO lo de esta demo (sus datos del navegador, su base y la de tarjetas) y recarga con los ejemplos frescos, fechados hoy. */
+<script>window.RAVE_BUILD={"ver": "2026-12-21 01:30 UTC", "variant": "demo", "db": "vb-demo-vb-demo-salud-estetica-v2", "publicUrl": "https://raveholding.github.io/vb-demo-salud.estetica/", "profile": "kini", "capas": ["salud"]};window.RAVE_CLOUD={"url": "", "key": "", "slug": ""};(function(){/* V27.6 · Cada demo guarda lo suyo: todas comparten raveholding.github.io y sin esto se mezclan datos entre demos (y con un sistema real abierto en el mismo navegador). */var B=window.RAVE_BUILD;if(!B||B.variant!=='demo'||window.__vbNS)return;var ns=window.__vbNS=B.db+'|';try{var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem,P=function(st,x){x=String(x);return st===window.localStorage&&x.indexOf(ns)!==0?ns+x:x};S.getItem=function(x){return g.call(this,P(this,x))};S.setItem=function(x,v){return s.call(this,P(this,x),v)};S.removeItem=function(x){return r.call(this,P(this,x))};}catch(e){}try{var I=window.indexedDB,o=I.open.bind(I),d=I.deleteDatabase.bind(I),N=function(n){n=String(n);return n===B.db||n.indexOf(ns)===0?n:ns+n};I.open=function(n,v){return v===undefined?o(N(n)):o(N(n),v)};I.deleteDatabase=function(n){return d(N(n))};}catch(e){}try{var BC=window.BroadcastChannel;if(BC){var W=function(n){return new BC(ns+n)};W.prototype=BC.prototype;window.BroadcastChannel=W;}}catch(e){}})();(function(){/* V27.6 · Reiniciar demo: borra SÓLO lo de esta demo (sus datos del navegador, su base y la de tarjetas) y recarga con los ejemplos frescos, fechados hoy. */
 var B=window.RAVE_BUILD;if(!B||B.variant!=='demo'||window.vbDemoReset)return;var ns=B.db+'|';
 window.vbDemoReset=function(sinPreguntar){
  var go=function(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(ns)===0)ks.push(k);}ks.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
@@ -4244,7 +4244,14 @@ function demoDistriSeed(){if(!window.RAVE_DEMO||!giOn('orders')||S.cfg.distriSee
   N.forEach(([n,cuit,dir,z,lim,term],i)=>{if(!arcaCuitOk(cuit)||S.customers.some(c=>c.taxid===cuit))return;
    S.customers.push({id:'dc'+i,num:100+i,name:n,last:'',birth:'',wa:'+5493874'+String(600000+i*137),dni:'',cards:[],cardSecrets:{},origin:'ejemplo',consent:{club:false,comm:true,analytics:false,version:'v1-2026-demo',ts:t0-40*DAY},ts:t0-40*DAY,
     status:'activo',limit:lim*100,secret:'dc-ej-'+i+'-0000000000',notes:'',channel:'mayorista',taxid:cuit,term,zone:Z[z],seller:'u-prev',addr:dir+', Salta',example:true,
-    pv:{zona:Z[z],dias:DIAS[i%3],seller:'u-prev',ord:i,lat:LL[z][0]+((i*37)%9-4)*0.002,lng:LL[z][1]+((i*53)%9-4)*0.002}});});
+    prov:'Salta',loc:'Salta',pv:{zona:Z[z],dias:DIAS[i%3],seller:'u-prev',ord:i,lat:LL[z][0]+((i*37)%9-4)*0.002,lng:LL[z][1]+((i*53)%9-4)*0.002}});});
+  /* V27.83 · clientes del interior y de otras provincias (ejemplo) para probar el filtro por provincia y localidad */
+  [['Ferretería del Norte (ejemplo)','20301234563','Av. San Martín 450','Salta','San Ramón de la Nueva Orán'],['Repuestos Tartagal (ejemplo)','30718889991','Rivadavia 120','Salta','Tartagal'],
+   ['Distribuidora Andina (ejemplo)','30719990009','Belgrano 900','Jujuy','San Salvador de Jujuy'],['Membranas del Valle (ejemplo)','20335556667','Av. Mate de Luna 2100','Tucumán','San Miguel de Tucumán']].forEach(([n,cuit,dir,pr,lc],i)=>{
+   if(!arcaCuitOk(cuit)||S.customers.some(c=>c.taxid===cuit))return;
+   S.customers.push({id:'dg'+i,num:120+i,name:n,last:'',birth:'',wa:'+5493874'+String(700000+i*211),dni:'',cards:[],cardSecrets:{},origin:'ejemplo',consent:{club:false,comm:true,analytics:false,version:'v1-2026-demo',ts:t0-20*DAY},ts:t0-20*DAY,
+    status:'activo',limit:200000000,secret:'dg-ej-'+i+'-0000000000',notes:'Cliente del interior (ejemplo)',channel:'mayorista',taxid:cuit,term:30,zone:'Interior',seller:'u-prev',addr:dir+', '+lc,prov:pr,loc:lc,example:true,
+    pv:{zona:'Interior',dias:[],seller:'u-prev',ord:40+i,lat:null,lng:null}});});
   S.customers.filter(c=>c.channel==='mayorista'&&!c.pv).forEach((c,i)=>{c.pv={zona:'Centro',dias:DIAS[i%3],seller:'u-prev',ord:20+i,lat:LL[0][0]+i*0.003,lng:LL[0][1]-i*0.003};c.zone=c.zone||'Centro';});
   const P=S.products.filter(p=>!p.archived&&p.active!==false&&p.price>0&&!isKit(p)),pid=k=>P[(k*7)%P.length].id;
   const ord=(cid,items,cond,src,note,hAtras)=>{const r=vbOrderCreate({cust:cid,items,cond,src,note,deliv:new Date(t0+DAY).toISOString().slice(0,10)});if(!r||r.err)return null;r.o.ts=t0-hAtras*H;if(r.o.hist[0])r.o.hist[0].ts=r.o.ts;return r.o;};
@@ -4348,12 +4355,12 @@ A.emptyDemo=()=>confirmBox('Borrar todo y empezar vacío','Se borran productos, 
    (document.head||document.documentElement).appendChild(st);
    const marca=()=>{try{document.documentElement.classList.toggle('vb-bajo',BAJO());}catch(e){}};marca();setInterval(marca,1500);}
   const COM=['inicio','vender','caja','arqueo','cierres','presup','mermas','inventario','precios','etiquetas','inventariof','proveedores','clientes','fidel','cupones','config','roles','modulos','dispositivos','auditoria'];
-  const DIS=['inicio','vender','caja','arqueo','cierres','pedidosv','preventa','pvcli','pvped','pvlisto','cambios','devoluciones','carga','torre','reparto','copiloto','depositos','acopios','inventario','inventariof','precios','etiquetas','proveedores','clientes','portalb2b','personal','vales','equipo','config','roles','modulos','dispositivos','auditoria'];
+  const DIS=['inicio','vender','caja','arqueo','cierres','pedidosv','preventa','pvcli','pvped','pvlisto','cambios','devoluciones','carga','torre','reparto','copiloto','depositos','acopios','inventario','inventariof','precios','etiquetas','proveedores','clientes','portalb2b','personal','vales','equipo','config','roles','modulos','dispositivos','auditoria','impex']; /* V27.83: + Importar / Exportar (clientes con provincia y localidad) */
   const IC={min:'M3 9l1-5h16l1 5M4 9v11h16V9M9 20v-6h6v6',both:'M3 21V9l9-6 9 6v12M8 21v-7h8v7M3 12h18',may:'M2 6h11v10H2zM13 9h4l4 4v3h-8zM6 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',todo:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5'};
   /* V27.24 · Club de clientes y Atención al cliente: lo que nos distingue. Va en todas las demos desde Mayorista. */
   const CLUB=['clientes','fidel','fidplus','cupones','monedero','menuadmin','crm','push','botwa'];
   const T={min:{t:'Mostrador',d:'Vendés al consumidor final, en el mostrador o con autoservicio.',ej:'Kiosco · almacén · autoservicio · ropa · ferretería',plan:'esencial',p:COM.filter(x=>x!=='inventariof')},
-   both:{t:'Minorista y mayorista',d:'Vendés al público y también por mayor, con precios por presentación.',ej:'Mayorista · autoservicio mayorista · bebidas',plan:'mayorista',p:[...new Set(COM.concat(['torre'],CLUB))]},
+   both:{t:'Minorista y mayorista',d:'Vendés al público y también por mayor, con precios por presentación.',ej:'Mayorista · autoservicio mayorista · bebidas',plan:'mayorista',p:[...new Set(COM.concat(['torre','impex'],CLUB))]},
    may:{t:'Despacho y reparto',d:'Tomás pedidos, se arman en el depósito y se reparten.',ej:'Distribuidora · materiales · mayorista con reparto',plan:'mayorista',p:[...new Set(DIS.concat(CLUB))]},
    todo:{t:'Libre',d:'Todos los módulos visibles, sin molde.',ej:'Para quien prefiere decidir módulo por módulo',plan:'total',p:null}};
   const RUB=[['Kiosco / almacén','min'],['Autoservicio','min'],['Bebidas','both'],['Ropa y calzado','min'],['Ferretería','min'],['Materiales de construcción','may'],['Distribuidora','may'],['Mayorista','both'],['Otro','todo']];
@@ -5246,18 +5253,19 @@ let custStatsMemo=null;function custStats(){const k=(S.sales||[]).length+'|'+((S
  const m={};(S.sales||[]).forEach(s=>{if(!s.cust||s.status!=='ok')return;const o=m[s.cust]||(m[s.cust]={n:0,tot:0,last:0});o.n++;o.tot+=+s.total||0;if(s.ts>o.last)o.last=s.ts;});custStatsMemo={k,m};return m;}
 function custSince(c){return +c.ts||+(c.consent&&c.consent.ts)||0;}
 function custRow(c){const st=stampsOf(c.id),mb=memberActive(c),dt=debtOf(c.id);const cs=custStats()[c.id]||{n:0,tot:0,last:0};const al=custSince(c);const ds=cs.last?Math.floor((now()-cs.last)/864e5):null;
- return `<tr><td>${pad4(c.num)}</td><td><b>${esc(custFull(c))}</b>${c.status==='baja'?' <span class="tag bad">baja</span>':''}${c.origin==='ejemplo'?' <span class="tag sim">ej.</span>':''}${ownerMode()&&!(typeof wsOnly==='function'&&wsOnly())?(c.channel==='mayorista'?' <span class="tag ok">mayorista</span>':' <span class="tag">minorista</span>'):''}</td><td>${esc(c.wa)}</td><td>${esc(birthTxt(c.birth))}</td><td class="sm" ${al?`data-sv="${al}"`:''}>${al?esc(fmtDT(al)):'—'}</td><td class="sm" ${cs.last?`data-sv="${cs.last}"`:''}>${cs.last?esc(fmtDT(cs.last))+'<br><span class="mut">'+(ds===0?'hoy':'hace '+ds+' día'+(ds===1?'':'s'))+'</span>':'<span class="mut" title="Sin compras registradas">—</span>'}</td><td class="sm r" ${cs.n?`data-sv="${cs.tot}"`:''}>${cs.n?cs.n+' · '+money(cs.tot):'—'}</td><td class="sm">${esc(c.origin)}<br>${c.consent.comm?'<span class="tag ok">promos sí</span>':'<span class="tag">promos no</span>'}</td><td>${Math.min(st,S.loyalty.goal)}/${S.loyalty.goal}${st>=S.loyalty.goal?' 🎁':''}</td><td class="sm">${mb?'⭐ '+esc(mb.name)+'<br>hasta '+esc(mb.until):'—'}</td>${typeof fidCustCells==='function'?fidCustCells(c):''}<td class="r">${c.limit?`${money(dt)}<br><span class="sm mut">de ${money(c.limit)}</span>`:'<span class="mut sm">sin crédito</span>'}</td><td class="r"><button class="btn sm" data-act="cuEdit" data-id="${c.id}">Ficha</button></td></tr>`;}
+ return `<tr><td>${pad4(c.num)}</td><td><b>${esc(custFull(c))}</b>${c.status==='baja'?' <span class="tag bad">baja</span>':''}${c.origin==='ejemplo'?' <span class="tag sim">ej.</span>':''}${ownerMode()&&!(typeof wsOnly==='function'&&wsOnly())?(c.channel==='mayorista'?' <span class="tag ok">mayorista</span>':' <span class="tag">minorista</span>'):''}</td><td>${esc(c.wa)}</td>${typeof geoTxt==='function'?`<td class="sm">${esc(geoTxt(c.prov))}</td><td class="sm">${esc(geoTxt(c.loc))}</td>`:''}<td>${esc(birthTxt(c.birth))}</td><td class="sm" ${al?`data-sv="${al}"`:''}>${al?esc(fmtDT(al)):'—'}</td><td class="sm" ${cs.last?`data-sv="${cs.last}"`:''}>${cs.last?esc(fmtDT(cs.last))+'<br><span class="mut">'+(ds===0?'hoy':'hace '+ds+' día'+(ds===1?'':'s'))+'</span>':'<span class="mut" title="Sin compras registradas">—</span>'}</td><td class="sm r" ${cs.n?`data-sv="${cs.tot}"`:''}>${cs.n?cs.n+' · '+money(cs.tot):'—'}</td><td class="sm">${esc(c.origin)}<br>${c.consent.comm?'<span class="tag ok">promos sí</span>':'<span class="tag">promos no</span>'}</td><td>${Math.min(st,S.loyalty.goal)}/${S.loyalty.goal}${st>=S.loyalty.goal?' 🎁':''}</td><td class="sm">${mb?'⭐ '+esc(mb.name)+'<br>hasta '+esc(mb.until):'—'}</td>${typeof fidCustCells==='function'?fidCustCells(c):''}<td class="r">${c.limit?`${money(dt)}<br><span class="sm mut">de ${money(c.limit)}</span>`:'<span class="mut sm">sin crédito</span>'}</td><td class="r"><button class="btn sm" data-act="cuEdit" data-id="${c.id}">Ficha</button></td></tr>`;}
 reg('clientes','Clientes','users','customers',()=>{const q=cuF.q.toLowerCase();const L=S.customers.filter(c=>!c.elim).filter(c=>!q||custFull(c).toLowerCase().includes(q)||c.wa.includes(q.replace(/\D/g,'')||'zzz')||pad4(c.num)===q||(c.dni&&normDni(q).length>=6&&normDni(c.dni)===normDni(q)));
  const sub=S.customers.filter(hasComm).length;const deuda=S.customers.reduce((a,c)=>a+Math.max(0,debtOf(c.id)),0);
  return `<div class="row"><h1 class="sp">${ownerMode()?'Clientes':'Clientes del Club Salud y Estética Demo'}</h1>${expBar('clientes')}<button class="btn" data-act="cuCamp">Campaña WhatsApp</button><button class="btn gold" data-act="cuEdit" data-id="">+ Cliente</button></div>
  <div class="grid g4"><div class="card kpi"><b>${S.customers.filter(c=>c.status!=='baja').length}</b><span>${ownerMode()?((typeof wsOnly==='function'&&wsOnly())?'Clientes activos':'Clientes activos ('+S.customers.filter(c=>c.status!=='baja'&&c.channel==='mayorista').length+' mayoristas)'):'Socios activos'}</span></div><div class="card kpi"><b>${sub}</b><span>Aceptaron promociones (se les puede escribir)</span></div><div class="card kpi"><b>${S.members.filter(m=>m.status==='activa'&&m.to>now()).length}</b><span>Membresías vigentes</span></div><div class="card kpi"><b>${money(deuda)}</b><span>Deuda total en cuenta corriente</span></div></div>
- <div class="card" style="margin-top:1rem"><input id="cuq" placeholder="Buscar por nombre, WhatsApp, DNI o N.º de socio…" value="${esc(cuF.q)}" style="max-width:360px"><div class="tw"><table><thead><tr><th>N.º</th><th>Cliente</th><th>WhatsApp</th><th>Cumple</th><th>Alta (registro)</th><th>Última compra</th><th class="r">Compras</th><th>Origen · consentimiento</th><th>Sellos</th><th>Membresía</th>${typeof fidCustHeads==='function'?fidCustHeads():''}<th class="r">Cta. cte.</th><th></th></tr></thead><tbody>${L.map(custRow).join('')||'<tr><td colspan="12" class="mut">Sin clientes.</td></tr>'}</tbody></table></div>
+ <div class="card" style="margin-top:1rem"><input id="cuq" placeholder="Buscar por nombre, WhatsApp, DNI o N.º de socio…" value="${esc(cuF.q)}" style="max-width:360px"><div class="tw"><table><thead><tr><th>N.º</th><th>Cliente</th><th>WhatsApp</th>${typeof geoTxt==='function'?'<th data-vbt-cat>Provincia</th><th data-vbt-cat data-vbt-dep="Provincia">Localidad</th>':''}<th>Cumple</th><th>Alta (registro)</th><th>Última compra</th><th class="r">Compras</th><th>Origen · consentimiento</th><th>Sellos</th><th>Membresía</th>${typeof fidCustHeads==='function'?fidCustHeads():''}<th class="r">Cta. cte.</th><th></th></tr></thead><tbody>${L.map(custRow).join('')||'<tr><td colspan="14" class="mut">Sin clientes.</td></tr>'}</tbody></table></div>
  <p class="sm mut">Datos personales (Ley 25.326 [VERIFICAR]): sin consentimiento de promociones el cliente queda excluido de campañas. La baja anonimiza los datos y conserva el historial contable.</p></div>`;},
  ()=>{const i=$('#cuq');if(i)i.addEventListener('input',e=>{cuF.q=e.target.value;const p=e.target.selectionStart;rerender();const n=$('#cuq');n.focus();n.setSelectionRange(p,p);});});
 A.cuEdit=el=>{const c=el.dataset.id?custById(el.dataset.id):null;const isAdm=can('config');const adm=custAdm(),sd=(c&&!adm)?'disabled':'';
  const w=modal(c?'Ficha de '+custFull(c):'Nuevo cliente',`<div class="grid g2"><div><label for="cu-n">${ownerMode()?'Nombre o razón social':'Nombre'}</label><input id="cu-n" maxlength="40" value="${esc(c?c.name:'')}"></div><div><label for="cu-l">${ownerMode()?'Apellido o persona de contacto (opcional)':'Apellido'}</label><input id="cu-l" maxlength="40" value="${esc(c?c.last:'')}"></div></div>
  <div class="grid g2"><div><label for="cu-w">WhatsApp (con código de área)</label><input id="cu-w" inputmode="tel" placeholder="387 1234567" value="${esc(c?c.wa.replace(/^\+549/,''):'')}" ${sd}></div><div><label for="cu-b">Fecha de nacimiento${ownerMode()?' (sólo si participa del Club)':''}</label><input id="cu-b" type="date" value="${esc(c?c.birth:'')}" ${sd}></div></div>
  <div class="grid g2"><div><label for="cu-d">DNI (opcional: sirve para sumar sellos en el mostrador)</label><input id="cu-d" inputmode="numeric" maxlength="10" placeholder="Ej.: 30123456" autocomplete="off" value="${esc(c?(c.dni||''):'')}" ${sd}></div>${c?'<div>'+(typeof nfcFieldHTML==='function'?nfcFieldHTML('cust',c):'')+'</div>':''}</div>
+ ${typeof geoFieldsHTML==='function'?geoFieldsHTML(c):''}
  ${c?`<div class="grid g2"><div><label for="cu-e">Correo (opcional)</label><input id="cu-e" type="email" maxlength="100" autocomplete="off" value="${esc(c.email||'')}" ${sd}></div>${adm&&c.status!=='baja'?`<div><label for="cu-st">Estado</label><select id="cu-st"><option value="activo" ${c.status!=='suspendido'?'selected':''}>Activo</option><option value="suspendido" ${c.status==='suspendido'?'selected':''}>Suspendido (sin cuenta corriente ni campañas)</option></select></div>`:''}</div>`:''}
  ${!c&&ownerMode()&&typeof wsOn==='function'&&wsOn()?`<div class="card" style="margin:.6rem 0"><h3 style="margin-top:0">Mayorista y crédito</h3><div class="grid g2"><div ${(typeof wsOnly==='function'&&wsOnly())?'hidden':''}><label for="wc-ch">Canal habitual</label><select id="wc-ch"><option value="mayorista" selected>Mayorista</option><option value="minorista">Minorista</option></select></div><div><p class="sm mut" style="margin-top:1.6rem">El CUIT se carga en «Datos para facturar (ARCA)».</p></div></div><div class="grid g2"><div><label for="wc-tm">Plazo máximo de pago (días)</label><input id="wc-tm" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Sin plazo"></div><div><label for="cu-lim">Límite de crédito ($)</label>${numIn('cu-lim',0,'0',can('config')||can('void')?'':'disabled')}</div></div><div class="grid g2"><div><label for="wc-zn">Zona de cobranza</label><input id="wc-zn" maxlength="30" autocomplete="off"></div><div><label for="wc-sl">Vendedor asignado</label><input id="wc-sl" maxlength="30" autocomplete="off"></div></div></div>`:''}
  <label class="chk"><input type="checkbox" id="cu-c1" ${c?(c.consent.club?'checked':''):(ownerMode()?'':'checked')} ${sd}> Participa del Club Salud y Estética Demo (tratamiento de datos)</label><label class="chk"><input type="checkbox" id="cu-c2" ${c&&c.consent.comm?'checked':''} ${sd}> Aceptó recibir promociones por WhatsApp</label>
@@ -5289,7 +5297,7 @@ A.cuEdit=el=>{const c=el.dataset.id?custById(el.dataset.id):null;const isAdm=can
    w._custId=c.id;const ff=typeof fiscRead==='function'?fiscRead(w):null;if(ff&&ff.err)return w._err(ff.err),false;
    if(typeof wsCustSave==='function'){const we=wsCustSave(c,w);if(we)return w._err(we),false;}
    if(ff)fiscApply(c,ff,'ficha');
-   const chg=[];if(nm!==c.name||ls!==c.last)chg.push('nombre cambiado');if(waN!==c.wa)chg.push('WhatsApp cambiado '+maskTail(waN));if(val('cu-b')!==(c.birth||''))chg.push('nacimiento cambiado');
+   const chg=typeof geoApply==='function'?geoApply(c,geoRead(w)):[];if(nm!==c.name||ls!==c.last)chg.push('nombre cambiado');if(waN!==c.wa)chg.push('WhatsApp cambiado '+maskTail(waN));if(val('cu-b')!==(c.birth||''))chg.push('nacimiento cambiado');
    if((c.dni||'')!==dn)chg.push('DNI '+(dn?'cargado/cambiado '+maskTail(dn):'borrado'));if(em!==(c.email||''))chg.push('correo '+(em?'cambiado':'borrado'));
    const nt=($('#cu-nt',w)?val('cu-nt'):c.notes||'').trim();if(nt!==(c.notes||''))chg.push('observaciones cambiadas');
    if(clubChg){c.consent=Object.assign({},c.consent,{club,by:'administrador',ts:now()});audit('CONSENTIMIENTO','cliente '+pad4(c.num)+' · Club '+(club?'sí':'no'));}
@@ -5302,7 +5310,7 @@ A.cuEdit=el=>{const c=el.dataset.id?custById(el.dataset.id):null;const isAdm=can
   else{w._custId='';const ff=typeof fiscRead==='function'?fiscRead(w):null;if(ff&&ff.err)return w._err(ff.err),false;let tmp=null,lim0=0;if(OW&&$('#wc-ch',w)&&typeof wsCustSave==='function'){tmp={name:nm,last:ls,channel:'minorista'};const we=wsCustSave(tmp,w);if(we)return w._err(we),false;}
    if($('#cu-lim',w)&&!$('#cu-lim',w).disabled){lim0=cents(val('cu-lim')===''?'0':val('cu-lim'));if(isNaN(lim0)||lim0<0)return w._err('Límite inválido.'),false;}
    const n=custCreate({name:nm,last:ls,birth:val('cu-b'),wa:val('cu-w'),comm:$('#cu-c2',w).checked,dni:dn,club:OW?club:true},'mostrador');
-   if(tmp)Object.assign(n,{channel:tmp.channel,taxid:tmp.taxid,term:tmp.term,zone:tmp.zone,seller:tmp.seller});if(ff)fiscApply(n,ff,'alta');if(lim0){n.limit=lim0;audit('LIMITE_CREDITO','socio '+pad4(n.num)+' $ 0 → '+money(lim0));}
+   if(tmp)Object.assign(n,{channel:tmp.channel,taxid:tmp.taxid,term:tmp.term,zone:tmp.zone,seller:tmp.seller});if(ff)fiscApply(n,ff,'alta');if(lim0){n.limit=lim0;audit('LIMITE_CREDITO','socio '+pad4(n.num)+' $ 0 → '+money(lim0));}if(typeof geoApply==='function')geoApply(n,geoRead(w));
    audit('ALTA_CLIENTE','mostrador · '+(OW?'cliente':'socio')+' '+pad4(n.num)+(tmp&&tmp.channel==='mayorista'?' · mayorista':''));}
   save();pubRefresh();rerender();toast('Cliente guardado');}});};
 A.cuPay=el=>{const c=custById(el.dataset.id);if(!c)return;if(!openSess()&&true)toast('Sin caja abierta sólo se registra el cobro no efectivo.');
@@ -5318,8 +5326,8 @@ A.cuMember=el=>{const c=custById(el.dataset.id);if(!c)return;const mb=memberActi
   if(val('mb-m')==='efectivo'){const e=addMov('ingreso','cobr','Membresía '+p.name+' · '+custFull(c),p.price);if(e)return w._err(e),false;}
   S.members.push({id:uid(),cust:c.id,plan:p.id,from:now(),to:now()+30*86400000,status:'activa',method:val('mb-m'),price:p.price,terms:IS_CLIENT?'v1-2026':'v1-2026-demo'});audit('MEMBRESIA',custFull(c)+' · '+p.name+' · '+money(p.price)+' · '+MET[val('mb-m')]);save();pubRefresh();$$('#modal-root .ov').forEach(o=>o!==w&&o.remove());rerender();toast('Membresía activada');}});};
 A.cuRedeem=el=>{const e=redeemReward(el.dataset.id);if(e)return toast(e,1);toast('Premio canjeado: '+S.loyalty.reward);pubRefresh();$$('#modal-root .ov').forEach(o=>o.remove());rerender();};
-A.cuCamp=()=>{const L=S.customers.filter(hasComm);
- modal('Campaña por WhatsApp (envío manual)',`<p class="sm mut">Se abre WhatsApp con el mensaje armado y una persona lo envía (no es envío automático). Sólo figuran clientes que aceptaron promociones.</p><label for="cm-t">Mensaje</label><textarea id="cm-t" rows="3">Hola {nombre}! Esta semana en RAVE: usá el cupón BIENVENIDA10 en tu pedido. Para dejar de recibir mensajes respondé BAJA.</textarea>
+A.cuCamp=()=>{const gf=typeof custGeoF==='function'?custGeoF():{};const L=S.customers.filter(hasComm).filter(c=>typeof custGeoPass!=='function'||custGeoPass(c,gf));const gl=typeof custGeoLbl==='function'?custGeoLbl(gf):'';
+ modal('Campaña por WhatsApp (envío manual)',`<p class="sm mut">Se abre WhatsApp con el mensaje armado y una persona lo envía (no es envío automático). Sólo figuran clientes que aceptaron promociones.</p>${gl?`<div class="okbox sm" data-geo-camp>Sólo clientes de <b>${esc(gl)}</b> (filtro de la lista): ${L.length}.</div>`:''}<label for="cm-t">Mensaje</label><textarea id="cm-t" rows="3">Hola {nombre}! Esta semana en RAVE: usá el cupón BIENVENIDA10 en tu pedido. Para dejar de recibir mensajes respondé BAJA.</textarea>
  <div class="tw"><table><tbody>${L.map(c=>`<tr><td>${esc(custFull(c))}</td><td>${esc(c.wa)}</td><td class="r"><button class="btn sm" data-act="cuWa" data-id="${c.id}">Abrir WhatsApp</button></td></tr>`).join('')||'<tr><td class="mut">Nadie aceptó promociones todavía.</td></tr>'}</tbody></table></div>`,{ok:false,cancelText:'Cerrar',wide:true});};
 A.cuWa=el=>{const c=custById(el.dataset.id);if(!c||!hasComm(c))return toast('Sin consentimiento de promociones.',1);const t=val('cm-t').replace('{nombre}',c.name);audit('CAMPANIA_WA','abrir chat con socio '+pad4(c.num));openExternal(waLink(t,c.wa.replace(/\D/g,'')));};
 EXPORTS.clientes={t:'Clientes del Club (datos personales)',perm:'impex',h:()=>['socio','nombre','apellido','nacimiento','whatsapp','origen','consent_club','consent_promos','sellos','limite_credito','deuda','alta','ultima_compra','compras','total_compras'],rows:()=>{const m=custStats();return S.customers.filter(c=>!c.elim).map(c=>{const x=m[c.id]||{n:0,tot:0,last:0};return[pad4(c.num),c.name,c.last,c.birth,c.wa,c.origin,c.consent.club?'si':'no',c.consent.comm?'si':'no',Math.min(stampsOf(c.id),S.loyalty.goal),(c.limit||0)/100,debtOf(c.id)/100,custSince(c)?fmtDT(custSince(c)):'',x.last?fmtDT(x.last):'',x.n,x.tot/100];});}};
@@ -7390,7 +7398,7 @@ reg('impex','Importar / Exportar','file','impex',()=>`<h1>Importar / Exportar to
  <p class="sm mut">Se reconocen separadores ; , y tabulación, y codificación UTF-8 o ANSI. Máximo 20.000 filas / 15 MB. Excel <b>.xlsx</b> se lee directo (primera hoja; las fechas y los números se convierten solos). El formato viejo <b>.xls</b> no: guardalo como .xlsx o CSV.</p><div id="im-body"></div></div>
  <div class="card" style="margin-top:1rem"><h3>Último lote importado</h3>${S.batches.length?`<p class="sm">${fmtDT(S.batches[S.batches.length-1].ts)} · ${esc(S.batches[S.batches.length-1].ent)} · ${esc(S.batches[S.batches.length-1].file)} · ${S.batches[S.batches.length-1].created.length} nuevos / ${S.batches[S.batches.length-1].updated.length} actualizados ${S.batches[S.batches.length-1].undone?'<span class="tag">deshecho</span>':''}</p><button class="btn sm red" data-act="impUndo" ${S.batches[S.batches.length-1].undone?'disabled':''}>Deshacer último lote</button>`:'<p class="mut sm">Todavía no importaste nada.</p>'}</div>`,
  ()=>{$('#im-f').addEventListener('change',impLoad);},'Datos');
-A.impTpl=()=>{const e=val('im-e');download('plantilla-'+e+'.csv',toCSV(TPL[e],e==='productos'?[['Ejemplo','Almacén',1500,1000,10,'und','779000000','no']]:[['Ejemplo',2500,'Mostrador','1234']]),'text/csv;charset=utf-8');};
+A.impTpl=()=>{const e=val('im-e');if(IMP[e]&&IMP[e].tpl)return download('plantilla-'+e+'.csv',toCSV(IMP[e].tpl,[IMP[e].ej]),'text/csv;charset=utf-8');download('plantilla-'+e+'.csv',toCSV(TPL[e],e==='productos'?[['Ejemplo','Almacén',1500,1000,10,'und','779000000','no']]:[['Ejemplo',2500,'Mostrador','1234']]),'text/csv;charset=utf-8');};
 /* lector de .xlsx sin librerías: zip + XML (DecompressionStream del navegador) */
 async function xlsxRows(buf){
  const u8=new Uint8Array(buf),dv=new DataView(buf);let e=-1;
@@ -7449,6 +7457,7 @@ function impEval(){const I=imp,F=IMP[I.ent].fields,out=[];const seen=new Set();l
    const bc=g('barcode');res.d={name,rubro:rubroObj?rubroObj.id:'',price:pr,cost:cs,stock:stv,unit,barcode:bc,menu:mn};
    const key=bc||norm(name);if(seen.has(key))res.errors.push('duplicado dentro del archivo');seen.add(key);
    const ex=S.products.find(p=>(bc&&p.barcode===bc)||norm(p.name)===norm(name));if(ex){res.ex=ex;res.st=I.dup==='update'?'actualizar':'omitir';}}
+  else if(IMP[I.ent].eval)IMP[I.ent].eval(I,g,res,seen); /* V27.83 · entidades que traen su propia validación (clientes con provincia/localidad) */
   else{const name=g('name');const rt=cents(g('rate'));if(!name)res.errors.push('falta nombre');if(isNaN(rt)||rt<0)res.errors.push('valor hora inválido');const pu=S.puestos.find(p=>norm(p.name)===norm(g('puesto')));const pin=/^\d{4}$/.test(g('pin'))?g('pin'):String(1000+Math.floor(Math.random()*9000));
    res.d={name,rate:rt,puestoId:pu?pu.id:(S.puestos[0]||{}).id,pin};const key=norm(name);if(seen.has(key))res.errors.push('duplicado dentro del archivo');seen.add(key);const ex=S.employees.find(e=>norm(e.name)===key);if(ex){res.ex=ex;res.st=I.dup==='update'?'actualizar':'omitir';}}
   if(res.errors.length){res.st='error';er++;}else if(res.st==='nuevo')n++;else if(res.st==='actualizar')u++;else o++;out.push(res);});
@@ -7463,14 +7472,15 @@ document.addEventListener('change',e=>{const t=e.target;if(!imp||!t.id)return;if
 A.impTest=()=>{const ev=imp.ev;toast('Prueba: '+ev.n+' nuevos, '+ev.u+' a actualizar, '+ev.o+' omitidos, '+ev.er+' con error. No se guardó nada.');};
 A.impGo=()=>{if(!can('impex')||!imp)return;const ev=impEval();if(ev.er)return toast('Hay filas con error.',1);
  confirmBox('Confirmar importación',`Se crean ${ev.n} y se actualizan ${ev.u}. Es atómico: si algo falla se revierte solo.`,()=>{
-  const snap=JSON.stringify({p:S.products,e:S.employees});const batch={id:uid(),ts:now(),user:user.name,file:imp.file,ent:imp.ent,created:[],updated:[]};
-  try{ev.rows.forEach(r=>{if(r.st==='nuevo'){const id=uid();if(imp.ent==='productos')S.products.push(Object.assign({id,active:true,desc:''},r.d));else S.employees.push(Object.assign({id,active:true},r.d));batch.created.push(id);}
+  const X=IMP[imp.ent];const snap=JSON.stringify({p:S.products,e:S.employees,c:X.coll?X.coll():null});const batch={id:uid(),ts:now(),user:user.name,file:imp.file,ent:imp.ent,created:[],updated:[]};
+  try{ev.rows.forEach(r=>{if(X.create){if(r.st==='nuevo'){const n=X.create(r.d);batch.created.push(n.id);}else if(r.st==='actualizar'){batch.updated.push({id:r.ex.id,before:JSON.parse(JSON.stringify(r.ex))});X.update(r.ex,r.d);}return;}
+   if(r.st==='nuevo'){const id=uid();if(imp.ent==='productos')S.products.push(Object.assign({id,active:true,desc:''},r.d));else S.employees.push(Object.assign({id,active:true},r.d));batch.created.push(id);}
    else if(r.st==='actualizar'){batch.updated.push({id:r.ex.id,before:JSON.parse(JSON.stringify(r.ex))});if(imp.ent==='productos'){const d=Object.assign({},r.d);if(!can('view_cost'))delete d.cost;Object.assign(r.ex,d);}else Object.assign(r.ex,{rate:r.d.rate,puestoId:r.d.puestoId});}});
    S.batches.push(batch);audit('IMPORTAR',imp.ent+' · '+imp.file+' · '+batch.created.length+' nuevos / '+batch.updated.length+' act.');save();toast('Importación lista');imp=null;rerender();}
-  catch(err){const s=JSON.parse(snap);S.products=s.p;S.employees=s.e;toast('Falló y se revirtió todo: '+err.message,1);}});};
+  catch(err){const s=JSON.parse(snap);S.products=s.p;S.employees=s.e;if(X.coll&&s.c)S.customers=s.c;toast('Falló y se revirtió todo: '+err.message,1);}});};
 A.impUndo=()=>{const b=S.batches[S.batches.length-1];if(!b||b.undone)return;
- const used=b.ent==='productos'&&S.sales.some(s=>s.items.some(it=>b.created.includes(it.pid)));if(used)return toast('No se puede deshacer: hay ventas de productos de ese lote.',1);
- confirmBox('Deshacer lote','Se eliminan los creados y se restauran los actualizados.',()=>{const coll=b.ent==='productos'?S.products:S.employees;b.created.forEach(id=>{const i=coll.findIndex(x=>x.id===id);if(i>=0)coll.splice(i,1);});b.updated.forEach(u=>{const o=coll.find(x=>x.id===u.id);if(o)Object.assign(o,u.before);});b.undone=true;audit('DESHACER_IMPORTACION',b.file);save();rerender();});};
+ const used=b.ent==='productos'&&S.sales.some(s=>s.items.some(it=>b.created.includes(it.pid)))||b.ent==='clientes'&&S.sales.some(s=>b.created.includes(s.cust));if(used)return toast('No se puede deshacer: hay ventas de productos de ese lote.',1);
+ confirmBox('Deshacer lote','Se eliminan los creados y se restauran los actualizados.',()=>{const coll=b.ent==='productos'?S.products:(IMP[b.ent]&&IMP[b.ent].coll?IMP[b.ent].coll():S.employees);b.created.forEach(id=>{const i=coll.findIndex(x=>x.id===id);if(i>=0)coll.splice(i,1);});b.updated.forEach(u=>{const o=coll.find(x=>x.id===u.id);if(o)Object.assign(o,u.before);});b.undone=true;audit('DESHACER_IMPORTACION',b.file);save();rerender();});};
 
 /* ===== Pedidos PedidosYa (simulado) ===== */
 const PYS=['recibido','aceptado','preparacion','listo','entregado'];
@@ -7562,6 +7572,59 @@ function loadExample(){if(openSess())return 'Ya hay una caja abierta: cerrala an
  const prev=user;if(!user)user={name:'ADMIN',role:'admin'};const r=commitSale('efectivo',false,'local',[L('promo-4',2),L('vino-6',3),L('vino-1',1),L('promo-9',1),L('cig-0',2)]);user=prev;if(r.err)return r.err;
  S.arqDraft[sess.id]={taxes:{},empId:'e1',hours:'8',gastos:'4500',merienda:''};audit('EJEMPLO_CARGADO','jornada 6/10');save();return '';}
 A.loadEx=()=>{const e=loadExample();if(e)return toast(e,1);toast('Jornada de ejemplo cargada: andá a Arqueo');go('arqueo');};
+
+/* ===== V27.83 · Provincia y localidad de los clientes (distribuidoras y mayoristas que venden a todo el país) =====
+   · campos Provincia (las 24 jurisdicciones) y Localidad (texto con sugerencias de las ya cargadas) en el alta y la ficha;
+   · columnas Provincia / Localidad en la lista de Clientes, con «Filtrar» (localidad según la provincia elegida) y «Columnas»;
+   · «Campaña WhatsApp» y «Exportar» de la pantalla Clientes trabajan sólo con los clientes del filtro de provincia/localidad;
+   · importación de clientes desde Excel/CSV (Sistema → Importar / Exportar) con columnas provincia y localidad.
+   Los clientes que no tienen esos datos se ven como «Sin dato». La dirección y la zona de reparto/cobranza no se tocan. */
+const PROV_AR=['Buenos Aires','Catamarca','Chaco','Chubut','Ciudad Autónoma de Buenos Aires','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
+const GEO_SD='Sin dato';
+const geoN=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const PROV_ALIAS={'caba':4,'capital federal':4,'cap fed':4,'ciudad de buenos aires':4,'ciudad autonoma de buenos aires':4,'c a b a':4,'bs as':0,'bsas':0,'pba':0,'buenos aires provincia':0,'provincia de buenos aires':0,'pcia de buenos aires':0,'gba':0,
+ 'tierra del fuego antartida e islas del atlantico sur':22,'tdf':22,'sgo del estero':21,'santiago':21,'stgo del estero':21,'cordoba':5,'tucuman':23,'entre rios':7,'rio negro':15,'neuquen':14};
+/* devuelve la provincia con su nombre oficial, '' si viene vacía o null si no se reconoce */
+function provCanon(s){const n=geoN(s).replace(/^(provincia|pcia|prov) (de )?/,'');if(!n)return '';const i=PROV_AR.findIndex(p=>geoN(p)===n);if(i>=0)return PROV_AR[i];
+ if(PROV_ALIAS[n]!=null)return PROV_AR[PROV_ALIAS[n]];if(PROV_ALIAS[geoN(s)]!=null)return PROV_AR[PROV_ALIAS[geoN(s)]];return null;}
+const geoTxt=v=>v?String(v):GEO_SD;
+/* localidades ya cargadas (de una provincia, o todas): sugerencias del campo y para no duplicar «Oran» y «Orán» */
+function geoLocs(prov){const m=new Map();(S.customers||[]).forEach(c=>{if(c.elim||!c.loc)return;if(prov&&c.prov!==prov)return;const k=geoN(c.loc);if(!m.has(k))m.set(k,c.loc);});return [...m.values()].sort((a,b)=>a.localeCompare(b,'es'));}
+function locCanon(s,prov){const t=String(s??'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,40);if(!t)return '';const k=geoN(t);const tc=t===t.toLowerCase()?t.replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):t;const ex=geoLocs(prov).find(x=>geoN(x)===k)||geoLocs('').find(x=>geoN(x)===k);return ex||tc;}
+function geoFieldsHTML(c){const pv=c&&c.prov||'',lc=c&&c.loc||'';
+ return `<div class="grid g2"><div><label for="cu-pv">Provincia</label><select id="cu-pv"><option value="">${GEO_SD}</option>${PROV_AR.map(p=>`<option ${p===pv?'selected':''}>${esc(p)}</option>`).join('')}</select></div>
+ <div><label for="cu-lc">Localidad</label><input id="cu-lc" list="cu-lcl" maxlength="40" autocomplete="off" placeholder="Ej.: San Ramón de la Nueva Orán" value="${esc(lc)}"><datalist id="cu-lcl">${geoLocs(pv).map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div></div>
+ ${c&&(c.addr||c.zone)?`<p class="sm mut" style="margin:.1rem 0 .4rem">${c.addr?'Dirección: '+esc(c.addr):''}${c.addr&&c.zone?' · ':''}${c.zone?'Zona: '+esc(c.zone):''} (se conservan)</p>`:''}`;}
+function geoRead(w){const q=id=>w&&w.querySelector?w.querySelector('#'+id):$('#'+id);const s=q('cu-pv'),l=q('cu-lc');if(!s&&!l)return null;
+ const prov=s?(provCanon(s.value)||''):'';return{prov,loc:l?locCanon(l.value,prov):''};}
+function geoApply(c,g){if(!c||!g)return [];const chg=[];if((c.prov||'')!==g.prov)chg.push('provincia '+(g.prov||'borrada'));if((c.loc||'')!==g.loc)chg.push('localidad '+(g.loc||'borrada'));
+ if(g.prov)c.prov=g.prov;else delete c.prov;if(g.loc)c.loc=g.loc;else delete c.loc;return chg;}
+document.addEventListener('change',e=>{const t=e.target;if(!t||t.id!=='cu-pv')return;const dl=document.getElementById('cu-lcl');if(dl)dl.innerHTML=geoLocs(t.value).map(x=>`<option value="${esc(x)}">`).join('');});
+/* filtro de provincia/localidad que está activo en la lista de Clientes */
+function custGeoF(){const f=typeof window.vbtFilters==='function'?window.vbtFilters('clientes'):{};const o={};if(f.Provincia)o.prov=f.Provincia;if(f.Localidad)o.loc=f.Localidad;return o;}
+function custGeoPass(c,f){f=f||custGeoF();if(f.prov&&geoTxt(c.prov)!==f.prov)return false;if(f.loc&&geoTxt(c.loc).slice(0,40)!==f.loc)return false;return true;}
+const custGeoLbl=f=>[f.prov,f.loc].filter(Boolean).join(' · ');
+/* exportación de clientes: + provincia, localidad y dirección; desde la pantalla Clientes, sólo los del filtro */
+(function(){const E=typeof EXPORTS!=='undefined'&&EXPORTS.clientes;if(!E||E._geo)return;E._geo=1;const h0=E.h,r0=E.rows;
+ E.h=()=>h0().concat(['provincia','localidad','direccion']);
+ E.rows=()=>{const rows=r0(),L=S.customers.filter(c=>!c.elim);const f=custGeoF();const by=rows.length===L.length;
+  return rows.map((r,i)=>[r,by?L[i]:null]).filter(([r,c])=>!c||custGeoPass(c,f)).map(([r,c])=>r.concat(c?[c.prov||'',c.loc||'',c.addr||'']:['','','']));};})();
+/* importación de clientes (Excel/CSV): la usa Sistema → Importar / Exportar */
+const IMP_CLI={t:'Clientes (con provincia y localidad)',fields:{name:{l:'Nombre o razón social',req:1,syn:['nombre','cliente','razon social','nombre o razon social','name','comercio','nombre fantasia']},last:{l:'Apellido o contacto',syn:['apellido','contacto','persona de contacto']},
+ wa:{l:'WhatsApp / teléfono',req:1,syn:['whatsapp','celular','telefono','tel','movil','wa','phone']},dni:{l:'DNI',syn:['dni','documento']},taxid:{l:'CUIT',syn:['cuit','cuil','cuit cuil']},email:{l:'Correo',syn:['correo','email','mail','e mail']},
+ prov:{l:'Provincia',syn:['provincia','prov','pcia','jurisdiccion','estado']},loc:{l:'Localidad',syn:['localidad','ciudad','municipio','departamento','pueblo','loc']},addr:{l:'Dirección',syn:['direccion','domicilio','calle','address']},zone:{l:'Zona',syn:['zona','zona de reparto','zona de cobranza','ruta']}},
+ tpl:['nombre','apellido','whatsapp','dni','cuit','correo','provincia','localidad','direccion','zona'],ej:['Membranas del Norte (ejemplo)','','387 4111222','','','','Salta','San Ramón de la Nueva Orán','Av. Ejemplo 123','Norte'],
+ eval(I,g,res,seen){const nm=g('name').replace(/[<>]/g,'').slice(0,40);const w=normWA(g('wa'));if(nm.length<2)res.errors.push('falta nombre');if(!w)res.errors.push('WhatsApp/teléfono inválido');
+  const pv=provCanon(g('prov'));if(pv===null)res.errors.push('provincia «'+g('prov')+'» no reconocida (usá una de las 24)');
+  const dn=normDni(g('dni'));if(g('dni')&&!dniOk(dn))res.errors.push('DNI inválido');const em=g('email');if(em&&!mailOk(em))res.errors.push('correo inválido');
+  res.d={name:nm,last:g('last').replace(/[<>]/g,'').slice(0,40),wa:g('wa'),dni:dniOk(dn)?dn:'',taxid:g('taxid').replace(/\D/g,''),email:em,prov:pv||'',loc:locCanon(g('loc'),pv||''),addr:g('addr').replace(/[<>]/g,'').slice(0,120),zone:g('zone').slice(0,30)};
+  const key=w||geoN(nm);if(seen.has(key))res.errors.push('duplicado dentro del archivo');seen.add(key);
+  const ex=w&&S.customers.find(c=>!c.elim&&c.status!=='baja'&&normWA(c.wa)===w);if(ex){res.ex=ex;res.st=I.dup==='update'?'actualizar':'omitir';}},
+ create(d){const n=custCreate({name:d.name,last:d.last,wa:d.wa,dni:d.dni,club:false,comm:false},'importacion');
+  ['taxid','email','prov','loc','addr','zone'].forEach(k=>{if(d[k])n[k]=d[k];});if(typeof wsOn==='function'&&wsOn())n.channel=(typeof wsOnly==='function'&&wsOnly())||d.taxid?'mayorista':(n.channel||'minorista');return n;},
+ update(ex,d){['last','taxid','email','prov','loc','addr','zone'].forEach(k=>{if(d[k])ex[k]=d[k];});if(d.dni&&!ex.dni)ex.dni=d.dni;},
+ coll:()=>S.customers};
+if(typeof IMP!=='undefined'&&!IMP.clientes)IMP.clientes=IMP_CLI;
 
 /* ===== V26.64 · RECURSOS HUMANOS con Plan Micro (0–10 legajos activos) y Plan Completo (11 o más) =====
    · El plan NO se configura a mano: lo decide la cantidad de legajos ACTIVOS. El único disparador es el cambio de estado
@@ -11909,7 +11972,10 @@ async function repImport(){if(repImpBusy||!repOn()||!S.cfg.rep.menu||typeof CLOU
  }catch(e){}finally{repImpBusy=false;}return n;}
 setInterval(()=>{if(user&&!$('#panel').hidden&&!document.hidden)repImport();},8000);
 /* ---------- BANDEJA ÚNICA DE DESPACHO ---------- */
-let repTab='bandeja',repFil={zona:'',orig:''},repSel=new Set();
+let repTab='bandeja',repFil={zona:'',orig:'',loc:''},repSel=new Set();
+/* V27.83 · localidad del envío: la del pedido o, si no tiene, la de la ficha del cliente */
+const geoNz=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const repLoc=e=>{const l=e&&e.cli&&e.cli.loc;if(l)return String(l).trim();const c=e&&e.cli&&e.cli.custId&&typeof custById==='function'?custById(e.cli.custId):null;return c&&c.loc||'';};
 const repHoy=e=>now()-e.ts<36*3600000;
 function repBadgeCobro(e){if(e.cobro&&e.cobro.modo==='cc')return '<span class="rep-cb-b pagado">CUENTA CORRIENTE</span>';return !repNoCob(e)?`<span class="rep-cb-b cobrar">COBRAR ${money(e.total)}${e.cobro.modo==='digital'?' · QR':''}</span>`:'<span class="rep-cb-b pagado">PAGADO</span>';}
 function repCardHtml(e){const o=REP_ORIG[e.orig]||['📦','Otro'];const late=e.vh&&(()=>{const d=new Date(now());const[h,m]=e.vh.split(':');d.setHours(+h,+m,0,0);return d.getTime()<now()&&!['entregado','cancelado'].includes(e.estado);})();
@@ -11923,10 +11989,11 @@ function repCardHtml(e){const o=REP_ORIG[e.orig]||['📦','Otro'];const late=e.v
  <button class="btn sm ghost" data-act="repVer" data-id="${esc(e.id)}">Ver</button></div></article>`;}
 function repCol(tit,L,extra){return `<section class="rep-col" aria-label="${esc(tit)}"><h3>${esc(tit)} <span class="tag">${L.length}</span></h3>${extra||''}${L.map(repCardHtml).join('')||'<p class="sm mut">—</p>'}</section>`;}
 function repBandeja(){const c=repCfg();let E=(S.envios||[]).filter(e=>!['cancelado'].includes(e.estado)&&(repHoy(e)||!['entregado'].includes(e.estado)));
- if(repFil.zona)E=E.filter(e=>e.zona===repFil.zona);if(repFil.orig)E=E.filter(e=>e.orig===repFil.orig);
+ if(repFil.zona)E=E.filter(e=>e.zona===repFil.zona);if(repFil.orig)E=E.filter(e=>e.orig===repFil.orig);const LOCS=[...new Set(E.map(repLoc).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));if(repFil.loc&&!LOCS.includes(repFil.loc))repFil.loc='';if(repFil.loc)E=E.filter(e=>repLoc(e)===repFil.loc);
  const ord=(a,b)=>(b.prio==='urgente')-(a.prio==='urgente')||((a.vh||'99')+'').localeCompare((b.vh||'99')+'')||a.ts-b.ts;
  const by=st=>E.filter(e=>st.includes(e.estado)).sort(ord);const listos=by(['listo']).filter(e=>!e.rutaId),asign=by(['listo']).filter(e=>e.rutaId);
  return `<div class="row rep-fil"><select id="rep-fz" aria-label="Filtrar por zona"><option value="">Todas las zonas</option>${c.zonas.map(z=>`<option value="${esc(z.id)}" ${repFil.zona===z.id?'selected':''}>${esc(z.nombre)}</option>`).join('')}</select>
+ ${LOCS.length?`<select id="rep-fl" aria-label="Filtrar por localidad"><option value="">Todas las localidades</option>${LOCS.map(l=>`<option ${repFil.loc===l?'selected':''}>${esc(l)}</option>`).join('')}</select>`:''}
  <select id="rep-fo" aria-label="Filtrar por origen"><option value="">Todos los orígenes</option>${Object.keys(REP_ORIG).map(k=>`<option value="${k}" ${repFil.orig===k?'selected':''}>${REP_ORIG[k][0]} ${REP_ORIG[k][1]}</option>`).join('')}</select><span class="sp"></span>
  <button class="btn sm" data-act="repSugerir">✨ Sugerir rutas</button><button class="btn sm gold" data-act="repArmar" ${repSel.size?'':'disabled'}>Armar hoja de ruta (${repSel.size})</button></div>
  <div class="rep-board">${repCol('Nuevos',by(['nuevo']))}${repCol('Preparando',by(['preparando']))}${repCol('Listos para salir',listos.concat(asign),listos.length?`<button class="btn sm ghost" data-act="repSelAll">Elegir todos</button>`:'')}${repCol('En camino',by(['en_ruta']))}${repCol('Ausentes / volvieron',by(['ausente','devuelto']))}${repCol('Entregados hoy',by(['entregado']).filter(repHoy).slice(-30))}</div>`;}
@@ -11960,7 +12027,7 @@ A.repEdit=el=>{const e=repEnv(el.dataset.id);if(!e)return;$$('#modal-root .ov').
    Object.assign(e,{orig:o.orig,prio:o.prio,cli:Object.assign({},e.cli,o.cli),zona:o.zona,zonaNom:z?z.nombre:'',tarifa:o.tarifa,vd:o.vd,vh:o.vh,cobro:o.cobro,nota:o.nota,eta:z&&z.eta?z.eta:e.eta});
    repHist(e,'editado');audit('REPARTO_EDITADO','#'+e.n);save();rerender();}});repFormBind(w,tf=>e.total-(e.tarifa||0)+tf);};
 A.repCancel=el=>{const e=repEnv(el.dataset.id);if(!e)return;confirmBox('Cancelar el envío #'+e.n,e.saleId?'La venta ya está cobrada: si corresponde devolver el dinero, hacé la nota de crédito desde Ventas.':'El pedido no tenía venta registrada: no se toca la caja.',()=>{repSetEst(e,'cancelado');repSel.delete(e.id);save();rerender();},'Cancelar el envío');};
-document.addEventListener('change',ev=>{const t=ev.target;if(t.classList&&t.classList.contains('rep-selt'))repSelT(t);if(t.id==='rep-fz'){repFil.zona=t.value;rerender();}if(t.id==='rep-fo'){repFil.orig=t.value;rerender();}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.classList&&t.classList.contains('rep-selt'))repSelT(t);if(t.id==='rep-fz'){repFil.zona=t.value;rerender();}if(t.id==='rep-fo'){repFil.orig=t.value;rerender();}if(t.id==='rep-fl'){repFil.loc=t.value;rerender();}});
 /* ---------- HOJAS DE RUTA ---------- */
 const repRepsAct=()=>repCfg().reps.filter(r=>r.activo!==false);
 const repOcupado=rid=>(S.rutas||[]).some(r=>r.rep===rid&&['armada','en_curso'].includes(r.estado));
@@ -11986,10 +12053,10 @@ A.repOpt=async el=>{const w=el.closest('.ov');if(!w||!w._orden)return;el.disable
 A.repArmar=()=>{const ids=[...repSel].filter(id=>{const e=repEnv(id);return e&&e.estado==='listo'&&!e.rutaId;});if(!ids.length)return toast('Elegí pedidos «Listos para salir».',1);repArmarModal(ids);};
 A.repSugerir=()=>{const c=repCfg();const L=(S.envios||[]).filter(e=>e.estado==='listo'&&!e.rutaId);if(!L.length)return toast('No hay pedidos listos para salir.',1);
  const libres=repRepsAct().filter(r=>!repOcupado(r.id));if(!libres.length)return toast('No hay repartidores libres (todos tienen una ruta armada o en curso).',1);
- const byZ={};L.forEach(e=>{(byZ[e.zona||'_']=byZ[e.zona||'_']||[]).push(e.id);});const grupos=[];
+ const byZ={};L.forEach(e=>{const k=(e.zona||'_')+'|'+geoNz(repLoc(e));(byZ[k]=byZ[k]||[]).push(e.id);}); /* V27.83: por zona y localidad (otra localidad = otra ruta) */const grupos=[];
  Object.values(byZ).forEach(ids=>{const o=repOrdenar(ids);for(let i=0;i<o.length;i+=c.cap)grupos.push(o.slice(i,i+c.cap));});
  grupos.sort((a,b)=>b.length-a.length);const prop=grupos.slice(0,libres.length).map((g,i)=>({ids:g,rep:libres[i]}));
- modal('Rutas sugeridas',`<p class="sm mut">Agrupadas por zona y cercanía, hasta ${c.cap} pedidos por repartidor. Revisá y creá cada una.</p>${prop.map((p,i)=>`<div class="card sm"><div class="row"><b class="sp">${esc(p.rep.nombre)} · ${p.ids.length} pedidos · ${esc(repEnv(p.ids[0]).zonaNom||'sin zona')}</b><button class="btn sm gold" data-act="repSugUsar" data-i="${i}">Usar</button></div><ol class="rep-ol">${repRutaTxt(p.ids)}</ol></div>`).join('')}${grupos.length>prop.length?`<p class="sm warn">Quedan ${grupos.length-prop.length} grupo(s) sin repartidor libre.</p>`:''}`,{wide:true,okText:'Cerrar',noCancel:true});
+ modal('Rutas sugeridas',`<p class="sm mut">Agrupadas por zona, localidad y cercanía, hasta ${c.cap} pedidos por repartidor. Revisá y creá cada una.</p>${prop.map((p,i)=>`<div class="card sm"><div class="row"><b class="sp">${esc(p.rep.nombre)} · ${p.ids.length} pedidos · ${esc(repEnv(p.ids[0]).zonaNom||'sin zona')}${repLoc(repEnv(p.ids[0]))?' · '+esc(repLoc(repEnv(p.ids[0]))):''}</b><button class="btn sm gold" data-act="repSugUsar" data-i="${i}">Usar</button></div><ol class="rep-ol">${repRutaTxt(p.ids)}</ol></div>`).join('')}${grupos.length>prop.length?`<p class="sm warn">Quedan ${grupos.length-prop.length} grupo(s) sin repartidor libre.</p>`:''}`,{wide:true,okText:'Cerrar',noCancel:true});
  A.repSugUsar=el=>{const p=prop[+el.dataset.i];$$('#modal-root .ov').forEach(o=>o.remove());repArmarModal(p.ids,p.rep.id);};};
 function repRubroCaja(){const c=repCfg();const r=c.rubro&&rub(c.rubro);if(r&&!['msec','shared','cobr'].includes(r.kind))return r.id;const x=S.rubros.find(q=>!q.kind||q.kind==='normal'||q.kind==='rubro')||S.rubros.find(q=>!['msec','shared','cobr'].includes(q.kind));return x?x.id:'';}
 async function repNotificar(r){const c=repCfg();const E=r.envios.map(repEnv).filter(Boolean);
@@ -13649,7 +13716,7 @@ A.vbDSave=()=>{const src=vbDraft&&vbDraft.src;const r=vbOrderCreate(vbDraft);if(
 A.vbONew=()=>{vbDraftNew();vbOTab='nuevo';rerender();};
 function vbOrdersList(){const F={abiertos:o=>VB_OPEN.concat('entregado').includes(o.state),todos:()=>true,facturado:o=>o.state==='facturado',anulado:o=>o.state==='anulado'};const L=vbArr('sordr').filter(F[vbOF]||F.abiertos).slice().reverse().slice(0,300);
  return`<div class="row" style="gap:.4rem;flex-wrap:wrap;margin:.5rem 0">${[['abiertos','Abiertos'],['facturado','Facturados'],['anulado','Anulados'],['todos','Todos']].map(([k,t])=>`<button class="btn sm ${vbOF===k?'gold':''}" data-act="vbOF" data-f="${k}">${t}</button>`).join('')}<span class="sp"></span>${vbRepOk()&&vbArr('sordr').some(o=>VB_OPEN.includes(o.state)&&!vbEnvVivo(o))?'<button class="btn" data-act="vbORepAll">🚚 Mandar abiertos a reparto</button>':''}<button class="btn gold" data-act="vbONew">+ Nuevo pedido</button></div>
- ${L.length?`<div class="tw"><table><thead><tr><th>N.º</th><th>Fecha</th><th>Cliente</th><th>Origen</th><th class="r">Total</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(o=>`<tr><td><b>${esc(o.n)}</b></td><td>${fmtDT(o.ts)}</td><td>${esc(o.custName)}</td><td>${esc({mostrador:'Mostrador',preventa:'Preventa',whatsapp:'WhatsApp',portal:'Portal'}[o.src]||o.src)}</td><td class="r">${money(o.total)}</td><td>${vbTag(o.state)}${vbEnvVivo(o)?' <span class="tag ok">🚚 en reparto</span>':''}</td><td class="r"><button class="btn sm" data-act="vbOOpen" data-id="${o.id}">Abrir</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="okbox">No hay pedidos en esta vista.</div>'}`;}
+ ${L.length?`<div class="tw"><table><thead><tr><th>N.º</th><th>Fecha</th><th>Cliente</th>${typeof geoTxt==='function'?'<th data-vbt-cat>Provincia</th><th data-vbt-cat data-vbt-dep="Provincia">Localidad</th>':''}<th>Origen</th><th class="r">Total</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(o=>{const oc=typeof geoTxt==='function'?(custById(o.cust)||{}):null;return `<tr><td><b>${esc(o.n)}</b></td><td>${fmtDT(o.ts)}</td><td>${esc(o.custName)}</td>${oc?`<td class="sm">${esc(geoTxt(oc.prov))}</td><td class="sm">${esc(geoTxt(oc.loc))}</td>`:''}<td>${esc({mostrador:'Mostrador',preventa:'Preventa',whatsapp:'WhatsApp',portal:'Portal'}[o.src]||o.src)}</td><td class="r">${money(o.total)}</td><td>${vbTag(o.state)}${vbEnvVivo(o)?' <span class="tag ok">🚚 en reparto</span>':''}</td><td class="r"><button class="btn sm" data-act="vbOOpen" data-id="${o.id}">Abrir</button></td></tr>`;}).join('')}</tbody></table></div>`:'<div class="okbox">No hay pedidos en esta vista.</div>'}`;}
 A.vbOF=el=>{vbOF=el.dataset.f;rerender();};
 A.vbOOpen=el=>{vbOSel=el.dataset.id;vbOTab='detalle';rerender();};
 function vbOrderDetail(){const o=vbOrd(vbOSel);if(!o)return'<p>Elegí un pedido.</p>';const R=vbArr('remitos').filter(r=>r.ord===o.id);const open=VB_OPEN.includes(o.state);const uninv=R.filter(r=>!r.inv&&r.state!=='anulado');
@@ -18648,6 +18715,15 @@ td.rb.ux-has-th>.ux-tx{min-width:0}
 #ux-secnav.ux-gcfg .ux-chip.on{border-color:var(--gold,#C8963E);background:color-mix(in srgb,var(--gold,#C8963E) 10%,var(--card,#fff));box-shadow:inset 0 0 0 1px var(--gold,#C8963E)}
 #ux-secnav.ux-gcfg .ux-chip:hover{border-color:var(--gold,#C8963E)}
 @media(max-width:600px){#ux-secnav.ux-gcfg .ux-chips{grid-template-columns:1fr 1fr}#ux-secnav.ux-gcfg .ux-chip{min-height:60px;padding:.55rem;gap:.45rem}}
+/* V27.83 · celular (390 px): los accesos del Resumen y de las páginas largas en dos columnas que no se salen del ancho
+   (antes cada capa de rubro lo parchaba con CSS propio); acciones de las filas y tarjetas de números que se acomodan */
+@media(max-width:600px){#ux-secnav .ux-chips{max-width:100%}#ux-secnav.ux-gcfg .ux-chips,#ux-secnav.ux-mcfg .ux-chips{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #ux-secnav .ux-chip{min-width:0;max-width:100%}#ux-secnav.ux-gcfg .ux-chip *,#ux-secnav.ux-mcfg .ux-chip *{overflow-wrap:anywhere;min-width:0}
+ #view .ux-actw{flex-wrap:wrap;max-width:100%;row-gap:.4rem}#view .ux-actw>*{max-width:100%}#view .kpi{min-width:0}#view .kpi *{overflow-wrap:anywhere}
+ /* botones con textos largos (Legal: «Registrar confirmación del asesor…») parten la línea en vez de correr la pantalla */
+ #view .btn{max-width:100%;white-space:normal}
+ /* tablas: un poco menos de margen interno para que entren 4 columnas sin cortarse (Arqueo, Proveedores, Presupuestos) */
+ #view .tw th,#view .tw td{padding-left:.4rem;padding-right:.4rem}#view .tw th{letter-spacing:.2px}}
 /* vacíos */
 #view .card>p.mut:only-child,#view .card>h3+p.mut:last-child{text-align:center;padding:1.4rem .5rem;color:var(--mut,#777)}
 /* ---- menú lateral: siempre del mismo ancho (la barra de desplazamiento no le roba lugar) ---- */
@@ -19166,7 +19242,7 @@ const css=`.vbt-tools{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;m
 .vbt-wa:hover{filter:brightness(.95)}
 .inv-pager{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;justify-content:flex-end;margin:.8rem 0 .2rem}.inv-pager>span{margin-right:auto}
 .vbt-empty td{text-align:center;color:var(--mut,#6d675f);padding:1.2rem!important}
-@media (max-width:700px){.vbt-bar{gap:.4rem}.vbt-b span{display:none}.vbt-pg{justify-content:center}}`;
+@media (max-width:700px){.vbt-bar{gap:.4rem}.vbt-b span{display:none}.vbt-pg{justify-content:center}.vbt-pg nav{flex-wrap:wrap;justify-content:center;max-width:100%}.vbt-pg>span{flex:1 1 100%;text-align:center}}`;
 if(!document.getElementById('vbt-css')){const s=document.createElement('style');s.id='vbt-css';s.textContent=css;(document.head||document.documentElement).appendChild(s);}
 const AVC=['#e8f0fe|#1a56c4','#fde8e8|#b4232a','#e6f4ea|#1e7a46','#fff4dc|#8a5a00','#f3e8fd|#6b2fb3','#e0f7f7|#0e7c7b','#fde8f3|#a3246b','#eef0f3|#3d4654'];
 const avC=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return AVC[Math.abs(h)%AVC.length].split('|');};
@@ -19190,7 +19266,7 @@ function searchRow(w){let p=w.previousElementSibling;for(let k=0;p&&k<3;k++,p=p.
   const s=p.querySelector('input[type=search],input[placeholder^="Buscar"],input[placeholder^="buscar"]');if(s&&!p.querySelector('table'))return p;}return null;}
 
 /* ---- columnas ---- */
-function colInfo(tb){const H=heads(tb);return H.map((h,i)=>({i,t:txt(h).replace(/[↕↑↓▲▼⇅]/g,'').trim(),fixed:!txt(h)||/^acci/i.test(txt(h))||i===0&&!!h.querySelector('input[type=checkbox]')}));}
+function colInfo(tb){const H=heads(tb);return H.map((h,i)=>({i,t:txt(h).replace(/[↕↑↓▲▼⇅]/g,'').trim(),fixed:!txt(h)||/^acci/i.test(txt(h))||i===0&&!!h.querySelector('input[type=checkbox]'),cat:h.dataset.vbtCat!=null,dep:h.dataset.vbtDep||''}));}
 function applyCols(tb,hid){const H=heads(tb);H.forEach((h,i)=>h.classList.toggle('vbt-c',hid.includes(i)));
  tb.querySelectorAll(':scope>tbody>tr').forEach(tr=>{const c=cellsByCol(tr);c.forEach((td,i)=>td&&td.classList.toggle('vbt-c',hid.includes(i)));});}
 function autoHide(tb,st){applyCols(tb,[]);const w=wrapOf(tb);const room=(w.clientWidth||tb.parentElement.clientWidth)+4;if(!room||tb.scrollWidth<=room)return [];
@@ -19198,7 +19274,8 @@ function autoHide(tb,st){applyCols(tb,[]);const w=wrapOf(tb);const room=(w.clien
  for(const c of cand){hid.push(c.i);applyCols(tb,hid);if(tb.scrollWidth<=room)return hid;}
  /* si todavía no entra: de derecha a izquierda, dejando al menos 4 columnas con datos (el botón «Columnas» avisa cuántas) */
  const rest=C.filter(c=>!c.fixed&&c.i>1&&!NAME.test(c.t)&&!hid.includes(c.i)).reverse();
- for(const c of rest){if(C.filter(x=>!x.fixed&&!hid.includes(x.i)).length<=4)break;hid.push(c.i);applyCols(tb,hid);if(tb.scrollWidth<=room)break;}
+ const minC=innerWidth<=480?2:4; /* V27.83: en el celular puede quedar con 2 columnas de datos (el botón «Columnas» avisa) */
+ for(const c of rest){if(C.filter(x=>!x.fixed&&!hid.includes(x.i)).length<=minC)break;hid.push(c.i);applyCols(tb,hid);if(tb.scrollWidth<=room)break;}
  return hid;}
 
 /* ---- filas ---- */
@@ -19206,8 +19283,12 @@ function rowsOf(tb){const n=heads(tb).length;const out=[];let g=null;
  tb.querySelectorAll(':scope>tbody>tr').forEach(tr=>{if(tr.classList.contains('vbt-empty'))return;if(isGroup(tr,n)){g={tr,kids:[]};out.push({g});return;}
   const own=tr.style.display==='none'||tr.hidden||tr.classList.contains('hid')||tr.classList.contains('ux-hid');const r={tr,own,grp:g};if(g)g.kids.push(r);out.push(r);});return out;}
 function catCols(tb,R){const C=colInfo(tb);const res=[];C.forEach(c=>{if(c.fixed||NAME.test(c.t))return;const vals=new Map();let n=0;
-  for(const r of R){if(r.g||r.own)continue;const td=cellsByCol(r.tr)[c.i];if(!td)continue;let v=txt(td);if(!v||v==='—'||v==='-')continue;if(pDate(v)!=null)return;n++;v=v.slice(0,40);vals.set(v,(vals.get(v)||0)+1);if(vals.size>12)return;}
-  if(vals.size>=2&&n>=3&&[...vals.values()].some(x=>x>1))res.push({i:c.i,t:c.t,vals:[...vals.keys()].sort((a,b)=>a.localeCompare(b,'es'))});});return res;}
+  for(const r of R){if(r.g||r.own)continue;const td=cellsByCol(r.tr)[c.i];if(!td)continue;let v=txt(td);if(!v||v==='—'||v==='-')continue;if(!c.cat&&pDate(v)!=null)return;n++;v=v.slice(0,40);vals.set(v,(vals.get(v)||0)+1);if(!c.cat&&vals.size>12)return;}
+  if(c.cat?vals.size>=1:(vals.size>=2&&n>=3&&[...vals.values()].some(x=>x>1))){const p=c.dep?C.find(x=>x.t===c.dep):null;res.push({i:c.i,t:c.t,cat:c.cat,dep:p?p.i:null,vals:[...vals.keys()].sort((a,b)=>a.localeCompare(b,'es'))});}});return res;}
+/* V27.83 · valores de una columna dependiente (p. ej. Localidad según la Provincia elegida) */
+function depVals(tb,c,st){if(c.dep==null||!st.f[c.dep])return c.vals;const R=rowsOf(tb);const out=new Set();
+ for(const r of R){if(r.g||r.own)continue;const cc=cellsByCol(r.tr);const pv=cc[c.dep]?txt(cc[c.dep]).slice(0,40):'';if(pv!==st.f[c.dep])continue;const v=cc[c.i]?txt(cc[c.i]).slice(0,40):'';if(v&&v!=='—'&&v!=='-')out.add(v);}
+ return [...out].sort((a,b)=>a.localeCompare(b,'es'));}
 function dateCols(tb,R){const C=colInfo(tb);return C.filter(c=>{if(c.fixed)return false;let n=0,d=0;for(const r of R){if(r.g||r.own)continue;const td=cellsByCol(r.tr)[c.i];const v=td?txt(td):'';if(!v||v==='—')continue;n++;if(pDate(v)!=null)d++;}return n>=2&&d/n>=.6;});}
 
 /* ---- dibujar ---- */
@@ -19223,6 +19304,12 @@ function setup(tb){const key=keyOf(tb);tb.dataset.vbk=key;const st=ST[key]||(ST[
  return {key,st,tools,pg,w};}
 function apply(tb){if(!ok(tb))return;const o=setup(tb);const {key,st,tools,pg}=o;
  const R=rowsOf(tb);const C=colInfo(tb);const big=R.length>300;
+ /* nombre con iniciales y WhatsApp (V27.83: antes de ocultar columnas, así el ancho ya los cuenta) */
+ const ni=C.findIndex(c=>NAME.test(c.t)),pi=C.findIndex(c=>PHONE.test(c.t));
+ if(ni>=0||pi>=0)R.filter(r=>!r.g).forEach(r=>{const c=cellsByCol(r.tr);
+  const a=ni>=0&&c[ni];if(a&&!a.querySelector('.vbt-av,img')&&!a.dataset.vbtA){a.dataset.vbtA='1';const name=txt(a.querySelector('b,strong,a')||a);if(name&&/\p{L}/u.test(name)){const [bg,fg]=avC(name);const s=document.createElement('span');s.className='vbt-av';s.style.background=bg;s.style.color=fg;s.dataset.i=ini(name);s.setAttribute('aria-hidden','true');
+   const box=document.createElement('span');box.className='vbt-nm';const inner=document.createElement('span');while(a.firstChild)inner.appendChild(a.firstChild);box.appendChild(s);box.appendChild(inner);a.appendChild(box);}}
+  const p=pi>=0&&c[pi];if(p&&!p.querySelector('a[href*="wa.me"],.vbt-wa')){let dg=txt(p).replace(/\D/g,'').replace(/^0+/,'');if(dg.length===10)dg='549'+dg;if(dg.length>=10){const l=document.createElement('a');l.className='vbt-wa';l.href='https://wa.me/'+dg;l.target='_blank';l.rel='noopener noreferrer';l.title='Escribir por WhatsApp';l.setAttribute('aria-label','Escribir por WhatsApp a '+txt(p));l.innerHTML=ico.w;p.appendChild(l);p.style.whiteSpace='nowrap';}}});
  /* columnas */
  const auto=st.cols?[]:(big&&st.ah&&st.ahW===innerWidth?st.ah:(st.ah=autoHide(tb,st),st.ahW=innerWidth,st.ah));
  const hid=(st.cols||auto).filter(i=>C[i]&&!C[i].fixed);applyCols(tb,hid);
@@ -19239,12 +19326,6 @@ function apply(tb){if(!ok(tb))return;const o=setup(tb);const {key,st,tools,pg}=o
  R.filter(r=>r.g).forEach(({g})=>g.tr.classList.toggle('vbt-h',g.kids.length>0&&!g.kids.some(k=>on.has(k))));
  let em=tb.querySelector(':scope>tbody>tr.vbt-empty');const fil=Object.values(st.f).some(x=>x)||(st.d&&(st.d.a||st.d.b));
  if(!n&&fil&&data.length){if(!em){em=document.createElement('tr');em.className='vbt-empty';em.innerHTML=`<td colspan="${C.length}">No hay filas con esos filtros. <button type="button" class="vbt-b" data-vbt="clr" style="margin-left:.5rem">Quitar filtros</button></td>`;tb.tBodies[0].appendChild(em);}}else if(em)em.remove();
- /* nombre con iniciales y WhatsApp */
- const ni=C.findIndex(c=>NAME.test(c.t)),pi=C.findIndex(c=>PHONE.test(c.t));
- if(ni>=0||pi>=0)data.forEach(r=>{const c=cellsByCol(r.tr);
-  const a=ni>=0&&c[ni];if(a&&!a.querySelector('.vbt-av,img')&&!a.dataset.vbtA){a.dataset.vbtA='1';const name=txt(a.querySelector('b,strong,a')||a);if(name&&/\p{L}/u.test(name)){const [bg,fg]=avC(name);const s=document.createElement('span');s.className='vbt-av';s.style.background=bg;s.style.color=fg;s.dataset.i=ini(name);s.setAttribute('aria-hidden','true');
-   const box=document.createElement('span');box.className='vbt-nm';const inner=document.createElement('span');while(a.firstChild)inner.appendChild(a.firstChild);box.appendChild(s);box.appendChild(inner);a.appendChild(box);}}
-  const p=pi>=0&&c[pi];if(p&&!p.querySelector('a[href*="wa.me"],.vbt-wa')){let dg=txt(p).replace(/\D/g,'').replace(/^0+/,'');if(dg.length===10)dg='549'+dg;if(dg.length>=10){const l=document.createElement('a');l.className='vbt-wa';l.href='https://wa.me/'+dg;l.target='_blank';l.rel='noopener noreferrer';l.title='Escribir por WhatsApp';l.setAttribute('aria-label','Escribir por WhatsApp a '+txt(p));l.innerHTML=ico.w;p.appendChild(l);p.style.whiteSpace='nowrap';}}});
  /* barra */
  const nf=Object.values(st.f).filter(x=>x).length,nh=hid.length;
  const html=(cats.length?`<button type="button" class="vbt-b${nf?' on':''}" data-vbt="f" aria-haspopup="true">${ico.f}<span> Filtrar </span>${nf?`<i>${nf}</i>`:''}</button>`:'')
@@ -19266,7 +19347,7 @@ function saveLS(st,key){LSs(key,{ps:st.ps,cols:st.cols});}
 let pop=null;const close=()=>{if(pop){pop.remove();pop=null;}};
 function openPop(btn,tb,kind){close();const {key,cats,dts,C,hid}=tb._vbt;const st=ST[key];pop=document.createElement('div');pop.className='vbt-pop';pop.setAttribute('role','dialog');
  if(kind==='c'){pop.setAttribute('aria-label','Columnas');pop.innerHTML=`<h4>Columnas visibles</h4>${C.filter(c=>!c.fixed).map(c=>`<label><input type="checkbox" data-ci="${c.i}" ${hid.includes(c.i)?'':'checked'}> ${esc(c.t||'(sin título)')}</label>`).join('')}<div class="vbt-pa"><button type="button" class="vbt-b" data-vbt="cr">Mostrar todas</button></div>`;}
- if(kind==='f'){pop.setAttribute('aria-label','Filtrar');pop.innerHTML=`<h4>Filtrar</h4>${cats.map(c=>`<label style="display:block">${esc(c.t)}<select data-fi="${c.i}"><option value="">Todos</option>${c.vals.map(v=>`<option ${st.f[c.i]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`).join('')}<div class="vbt-pa"><button type="button" class="vbt-b" data-vbt="clr">Quitar filtros</button></div>`;}
+ if(kind==='f'){pop.setAttribute('aria-label','Filtrar');pop.innerHTML=`<h4>Filtrar</h4>${cats.map(c=>`<label style="display:block">${esc(c.t)}${c.dep!=null&&st.f[c.dep]?` <span class="sm mut">(${esc(st.f[c.dep])})</span>`:''}<select data-fi="${c.i}"><option value="">${c.cat?'Todas':'Todos'}</option>${depVals(tb,c,st).map(v=>`<option ${st.f[c.i]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`).join('')}<div class="vbt-pa"><button type="button" class="vbt-b" data-vbt="clr">Quitar filtros</button></div>`;}
  if(kind==='d'){pop.setAttribute('aria-label','Fecha');const d=st.d||{c:dts[0].i};const iso=t=>t?new Date(t).toISOString().slice(0,10):'';
   pop.innerHTML=`<h4>Fecha</h4>${dts.length>1?`<label style="display:block">Columna<select data-dc>${dts.map(c=>`<option value="${c.i}" ${c.i===d.c?'selected':''}>${esc(c.t)}</option>`).join('')}</select></label>`:`<p class="sm mut" style="margin:0 0 .4rem">${esc(dts[0].t)}</p>`}
    <label style="display:block">Desde<input type="date" data-da value="${iso(d.a)}"></label><label style="display:block">Hasta<input type="date" data-db value="${iso(d.b?d.b-86399999:0)}"></label>
@@ -19289,7 +19370,11 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.matches&&t.matches('.vbt-pg select[data-vbt=ps]')){const tb=tableOf(t);if(!tb)return;const st=ST[tb.dataset.vbk];st.ps=+t.value;st.pg=0;saveLS(st,tb.dataset.vbk);again(tb);return;}
  if(!pop||!pop.contains(t))return;const tb=[...document.querySelectorAll('#view table')].find(x=>x.dataset.vbk===pop._key)||pop._tb;pop._tb=tb;const st=ST[tb.dataset.vbk];
  if(t.dataset.ci!=null){const C=tb._vbt.C;st.cols=[...pop.querySelectorAll('[data-ci]')].filter(x=>!x.checked).map(x=>+x.dataset.ci).filter(i=>C[i]);saveLS(st,tb.dataset.vbk);again(tb);return;}
- if(t.dataset.fi!=null){st.f[t.dataset.fi]=t.value;st.pg=0;again(tb);return;}
+ if(t.dataset.fi!=null){st.f[t.dataset.fi]=t.value;st.pg=0;
+  /* V27.83 · si cambia la provincia, la localidad elegida se borra y la lista se rearma con las de esa provincia */
+  const kids=(tb._vbt.cats||[]).filter(c=>c.dep===+t.dataset.fi);kids.forEach(c=>{delete st.f[c.i];});again(tb);
+  if(kids.length&&pop){const btn=document.querySelector(`.vbt-tools[data-k="${CSS.escape(tb.dataset.vbk)}"] [data-vbt="f"]`);if(btn){openPop(btn,tb,'f');pop._kind='f';const s2=pop.querySelector(`[data-fi="${t.dataset.fi}"]`);s2&&s2.focus();}}
+  return;}
  if(t.matches('[data-dc],[data-da],[data-db]')){const c=+(pop.querySelector('[data-dc]')||{value:(st.d&&st.d.c!=null?st.d.c:tb._vbt.dts[0].i)}).value;const pa=pop.querySelector('[data-da]').value,pb=pop.querySelector('[data-db]').value;
   const P=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).getTime();};st.d={c,a:P(pa),b:pb?P(pb)+864e5-1:null};st.pg=0;again(tb);}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop){const k=pop._kind,tb=pop._tb;close();const b=tb&&document.querySelector(`.vbt-tools[data-k="${CSS.escape(tb.dataset.vbk)}"] [data-vbt="${k}"]`);b&&b.focus();}});
@@ -19308,6 +19393,10 @@ if(typeof showPanel==='function'){const _sp=showPanel;showPanel=function(){close
 const start=()=>{const v=document.getElementById('view');if(v)mo.observe(v,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style']});run();};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 window.vbtRefresh=run;
+/* V27.83 · filtros activos de la lista de una pantalla, por título de columna (p. ej. {Provincia:'Salta',Localidad:'Orán'}):
+   así «Campaña WhatsApp» o «Exportar» pueden trabajar sólo con los clientes filtrados */
+window.vbtFilters=scr=>{if(scr&&typeof curScreen!=='undefined'&&curScreen!==scr)return {};const out={};
+ document.querySelectorAll('#view table').forEach(tb=>{if(!tb._vbt||!tb.dataset.vbk)return;const st=ST[tb.dataset.vbk];if(!st)return;Object.entries(st.f).forEach(([i,v])=>{const c=tb._vbt.C[+i];if(v&&c&&!(c.t in out))out[c.t]=v;});});return out;};
 })();
 
 /* ===== V27.74 · Demos de Vincular Business: ajustes comunes =====
@@ -20074,7 +20163,7 @@ function apply(){const k=RK(),P=R[k],D=G();
  (S.users||[]).forEach(u=>{if(!u.r0)u.r0=u.name;const e=u.empId&&S.employees.find(z=>z.id===u.empId);u.name=u.r0;if(k!=='barberia'&&e&&e.r0&&e.bc){u.name=rw(u.r0.replace(e.r0.name.replace(' (ejemplo)',''),e.name.replace(' (ejemplo)','')));}else if(k!=='barberia')u.name=rw(u.r0);});
  (S.puestos||[]).forEach(p=>{if(!p.r0)p.r0=p.name;p.name=rw(p.r0);});(S.tasks||[]).forEach(t=>{if(!t.r0)t.r0=t.title;t.title=rw(t.r0);});
  /* clientes: nombres femeninos según el rubro (mismo apellido e historial) */
- let j=0;(S.customers||[]).forEach((c,i)=>{if(!c.bc)return;if(c.r0==null)c.r0=c.name;const fem=((i*37)%100)/100<P.fem;c.name=fem?F[(i+j++)%F.length]:c.r0;});
+ let j=0;(S.customers||[]).forEach((c,i)=>{if(!c.bc||c.bc.real)return;/* V27.82 · los pacientes/clientes reales no se renombran */if(c.r0==null)c.r0=c.name;const fem=((i*37)%100)/100<P.fem;c.name=fem?F[(i+j++)%F.length]:c.r0;});
  D.turnos.forEach(t=>{const c=t.cust&&S.customers.find(z=>z.id===t.cust);if(t.r0==null)t.r0=t.name;t.name=c?custFull(c).replace(' (ejemplo)',''):t.r0;});
  /* local, sucursales, Club y menú */
  if(S.tenant){if(!S.tenant.r0)S.tenant.r0={name:S.tenant.name,legal:S.tenant.legal,slogan:S.tenant.slogan};S.tenant.name=k==='barberia'?S.tenant.r0.name:P.ten;S.tenant.legal=rw(S.tenant.r0.legal||'');S.tenant.slogan=k==='barberia'?S.tenant.r0.slogan:P.t;}
@@ -20478,7 +20567,7 @@ if(typeof showLogin==='function'){const o=showLogin;showLogin=function(){const r
    b.addEventListener('click',()=>{const lu=L.querySelector('#lu'),lp=L.querySelector('#lp');if(lu)lu.value=u.id;if(lp)lp.value=u.pin||'';L.querySelectorAll('[data-lgu]').forEach(x=>x.classList.toggle('on',x===b));A.login();});qs.appendChild(b);});}catch(e){}return r;};}
 
 /* celular: tarjetas del Resumen y acciones de cada pantalla dentro de la pantalla */
-{const st=document.createElement('style');st.id='sal-cel';st.textContent='@media (max-width:600px){#view .ux-chips{grid-template-columns:repeat(2,minmax(0,1fr))!important}#view .ux-chip{min-width:0}#view .ux-chip *{overflow-wrap:anywhere;min-width:0}#view .ux-actw{flex-wrap:wrap;max-width:100%;row-gap:.4rem}#view .ux-actw>*{max-width:100%}#view .bc-gridw{max-width:100%}#view .bc-chairs{grid-template-columns:minmax(0,1fr)}#view .bc-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}';(document.head||document.documentElement).appendChild(st);}
+{const st=document.createElement('style');st.id='sal-cel';st.textContent='@media (max-width:600px){#view .ux-chips{grid-template-columns:repeat(2,minmax(0,1fr))!important}#view .ux-chip{min-width:0}#view .ux-chip *{overflow-wrap:anywhere;min-width:0}#view .bc-gridw{max-width:100%}#view .bc-chairs{grid-template-columns:minmax(0,1fr)}#view .bc-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}';(document.head||document.documentElement).appendChild(st);}
 
 /* ---------- 5 · acento del rubro ----------
    El acento sale del rubro elegido (sal-b pinta --gold en <html>); por defecto, el rojo de la barbería. Los naranjas fijos del núcleo
