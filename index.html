@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Salud y Estética Demo · Demo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23242220'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23c9963e' font-family='Georgia,serif' font-weight='700'%3ER%3C/text%3E%3C/svg%3E">
-<script>window.RAVE_BUILD={"ver": "2026-12-28 13:19 UTC", "variant": "demo", "db": "vb-demo-vb-demo-salud-estetica-v2", "publicUrl": "https://raveholding.github.io/vb-demo-salud.estetica/", "profile": "kini", "capas": ["salud"]};window.RAVE_CLOUD={"url": "", "key": "", "slug": ""};(function(){/* V27.6 · Cada demo guarda lo suyo: todas comparten raveholding.github.io y sin esto se mezclan datos entre demos (y con un sistema real abierto en el mismo navegador). */var B=window.RAVE_BUILD;if(!B||B.variant!=='demo'||window.__vbNS)return;var ns=window.__vbNS=B.db+'|';try{var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem,P=function(st,x){x=String(x);return st===window.localStorage&&x.indexOf(ns)!==0?ns+x:x};S.getItem=function(x){return g.call(this,P(this,x))};S.setItem=function(x,v){return s.call(this,P(this,x),v)};S.removeItem=function(x){return r.call(this,P(this,x))};}catch(e){}try{var I=window.indexedDB,o=I.open.bind(I),d=I.deleteDatabase.bind(I),N=function(n){n=String(n);return n===B.db||n.indexOf(ns)===0?n:ns+n};I.open=function(n,v){return v===undefined?o(N(n)):o(N(n),v)};I.deleteDatabase=function(n){return d(N(n))};}catch(e){}try{var BC=window.BroadcastChannel;if(BC){var W=function(n){return new BC(ns+n)};W.prototype=BC.prototype;window.BroadcastChannel=W;}}catch(e){}})();(function(){/* V27.6 · Reiniciar demo: borra SÓLO lo de esta demo (sus datos del navegador, su base y la de tarjetas) y recarga con los ejemplos frescos, fechados hoy. */
+<script>window.RAVE_BUILD={"ver": "2026-12-28 13:44 UTC", "variant": "demo", "db": "vb-demo-vb-demo-salud-estetica-v2", "publicUrl": "https://raveholding.github.io/vb-demo-salud.estetica/", "profile": "kini", "capas": ["salud"]};window.RAVE_CLOUD={"url": "", "key": "", "slug": ""};(function(){/* V27.6 · Cada demo guarda lo suyo: todas comparten raveholding.github.io y sin esto se mezclan datos entre demos (y con un sistema real abierto en el mismo navegador). */var B=window.RAVE_BUILD;if(!B||B.variant!=='demo'||window.__vbNS)return;var ns=window.__vbNS=B.db+'|';try{var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem,P=function(st,x){x=String(x);return st===window.localStorage&&x.indexOf(ns)!==0?ns+x:x};S.getItem=function(x){return g.call(this,P(this,x))};S.setItem=function(x,v){return s.call(this,P(this,x),v)};S.removeItem=function(x){return r.call(this,P(this,x))};}catch(e){}try{var I=window.indexedDB,o=I.open.bind(I),d=I.deleteDatabase.bind(I),N=function(n){n=String(n);return n===B.db||n.indexOf(ns)===0?n:ns+n};I.open=function(n,v){return v===undefined?o(N(n)):o(N(n),v)};I.deleteDatabase=function(n){return d(N(n))};}catch(e){}try{var BC=window.BroadcastChannel;if(BC){var W=function(n){return new BC(ns+n)};W.prototype=BC.prototype;window.BroadcastChannel=W;}}catch(e){}})();(function(){/* V27.6 · Reiniciar demo: borra SÓLO lo de esta demo (sus datos del navegador, su base y la de tarjetas) y recarga con los ejemplos frescos, fechados hoy. */
 var B=window.RAVE_BUILD;if(!B||B.variant!=='demo'||window.vbDemoReset)return;var ns=B.db+'|';
 window.vbDemoReset=function(sinPreguntar){
  var go=function(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(ns)===0)ks.push(k);}ks.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
@@ -20600,7 +20600,7 @@ function libres(f,q,day,w){const ant=f.ant==null?60:f.ant,mi=day===w.day?w.min+a
  if(f.clases)return f.clases.filter(c=>c.svc===q.svc&&c.day===day&&c.t>=mi&&c.n<c.cap).sort((a,b)=>a.t-b.t).map(c=>({day,t:c.t,rec:c.id}));
  const s=svcDe(f,q.svc),dur=s?s.d:30,H=(f.hor||{})[dow(day)]||[],R=(f.rec||[]).filter(r=>(!q.rec||r.id===q.rec)&&(!q.suc||!r.suc||r.suc===q.suc)),out=[],O=(f.ocu||[]).filter(o=>o[1]===day&&o[4]!==q.no);
  const carga=r=>O.filter(o=>o[0]===r.id).length;
- H.forEach(([a,b])=>{for(let t=a;t+dur<=b;t+=f.paso||15){if(t<mi)continue;const L=R.filter(r=>O.filter(o=>o[0]===r.id&&t<o[2]+o[3]&&o[2]<t+dur).length<(r.cap||1));if(L.length)out.push({day,t,rec:L.sort((x,y)=>carga(x)-carga(y))[0].id});}});return out;}
+ H.forEach(([a,b])=>{for(let t=a;t+dur<=b;t+=f.paso||15){if(t<mi)continue;const L=R.filter(r=>O.filter(o=>o[0]===r.id&&t<o[2]+o[3]+(f.buf||0)&&o[2]<t+dur+(f.buf||0)).length<(r.cap||1));if(L.length)out.push({day,t,rec:L.sort((x,y)=>carga(x)-carga(y))[0].id});}});return out;}
 const otro=(L,v)=>v?L.filter(x=>x.day!==v.day||x.t!==v.t||x.rec!==v.rec):L;
 const enFr=(L,fr)=>fr==='m'?L.filter(x=>x.t<780):fr==='t'?L.filter(x=>x.t>=780&&x.t<1200):fr==='n'?L.filter(x=>x.t>=1140):L;
 const media=(L,n)=>{const E=L.filter(x=>x.t%30===0);return E.length>=n?E:L;};
@@ -20741,12 +20741,16 @@ const twTel=x=>String(x||'').replace(/\D/g,'').slice(-10);
 const twCli=tel=>{const d=twTel(tel);return d.length<8?null:(S.customers||[]).find(c=>c.status!=='baja'&&twTel(c.wa)===d)||null;};
 const twLim=n=>String(n||'').replace(/ \(ejemplo\)/g,'').trim();
 
+/* minutos de limpieza o espera entre turnos: se miden preguntándole a la agenda (cada rubro tiene los suyos) */
+function twBuf(){try{const e=bcBarbs()[0],d=addDays(twHoy(),400+(bcDow(addDays(twHoy(),400))===0?1:0)),t={id:'_b',barb:e.id,day:d,t:840,dur:30,svcs:[],st:'conf'};G().turnos.push(t);let b=0;while(b<60&&!bcFree(e.id,d,870+b,10))b+=5;G().turnos=G().turnos.filter(x=>x!==t);return b;}catch(e){return 0;}}
+/* servicios que usan un equipo compartido (láser…): los da el equipo, no el asistente */
+const twEq=id=>{try{const E=(window.BCG&&BCG.EQUIP||{})[window.BCR?BCR.RK():''];return!!E&&!!E[BC_SVC.findIndex(s=>s[0]===id)];}catch(e){return false;}};
 /* ---------- una agenda por rubro ---------- */
 const TW_AG={
  prof:{ok:()=>typeof bcNewTurno==='function'&&typeof bcBarbs==='function',scr:'bcagenda',
-  foto:h=>{const B=bcBarbs(),br=BC_BR.filter(b=>B.some(e=>e.bc.br===b.id)),H=[[BC_OPEN,BC_CLOSE]];return{salud:!!window.MDV||BC_SVC.some(([id])=>/consulta|odont|kinesio|psico|m[eé]dic/i.test((prod(id)||{}).name||'')),pnota:window.MDV?'valor particular':'',paso:BC_STEP,hor:{1:H,2:H,3:H,4:H,5:H,6:H},sucs:br.map(b=>({id:b.id,n:b.name,dir:b.dir||''})),
-   svcs:BC_SVC.map(([id])=>prod(id)).filter(p=>p&&p.active&&!p.archived&&p.svc&&!bcIsTip(p)).map(p=>({id:p.id,n:p.name,d:p.svc.dur||30,p:p.price||0,k:/urgenc/i.test(p.name)?['urgente','urgencia','me duele','mucho dolor']:[]})),
-   rec:B.map(e=>({id:e.id,n:bcBN(e.id),suc:e.bc.br})),ocu:G().turnos.filter(t=>t.day>=h&&t.st!=='cancel'&&t.st!=='novino').map(t=>[t.barb,t.day,t.t,t.dur,t.id]),
+  foto:h=>{const B=bcBarbs(),br=BC_BR.filter(b=>B.some(e=>e.bc.br===b.id)),H=[[BC_OPEN,BC_CLOSE]];return{salud:!!window.MDV||BC_SVC.some(([id])=>/consulta|odont|kinesio|psico|m[eé]dic/i.test((prod(id)||{}).name||'')),pnota:window.MDV?'valor particular':'',buf:window.BCR&&BCR.CF?+BCR.CF().buf||0:twBuf(),paso:BC_STEP,hor:{1:H,2:H,3:H,4:H,5:H,6:H},sucs:br.map(b=>({id:b.id,n:b.name,dir:b.dir||''})),
+   svcs:BC_SVC.map(([id])=>prod(id)).filter(p=>p&&p.active&&!p.archived&&p.svc&&!bcIsTip(p)&&!twEq(p.id)).map(p=>({id:p.id,n:p.name,d:p.svc.dur||30,p:p.price||0,k:/urgenc/i.test(p.name)?['urgente','urgencia','me duele','mucho dolor']:[]})),
+   rec:B.map(e=>({id:e.id,n:bcBN(e.id),suc:e.bc.br})),ocu:G().turnos.filter(t=>t.day>=h&&t.st!=='cancel'&&t.st!=='novino').flatMap(t=>(window.bcSegsOf?bcSegsOf(t):[[t.t,t.t+t.dur]]).map(([a,b])=>[t.barb,t.day,a,b-a,t.id])),
    tur:G().turnos.filter(t=>t.day>=h&&(t.st==='pend'||t.st==='conf')).map(t=>({id:t.id,k:twK(t.tel),c:t.twc||'',day:t.day,t:t.t,dur:t.dur,svc:t.svcs[0],rec:t.barb,st:t.st}))};},
   lista:()=>G().turnos.filter(t=>t.day>=twHoy()),hay:id=>G().turnos.find(t=>t.id===id),
   libre:a=>bcFree(a.rec,a.day,a.t,a.dur,a.k==='cambio'?a.tid:''),
@@ -21920,7 +21924,9 @@ const SAL_TURNERO_HTML="<!doctype html>\n<html lang=\"es\" translate=\"no\"><hea
    La web de la demo es el turnero (sal-d-turnero-doc.js, generado desde turnero.html): reservar turno en 4 pasos
    (servicios → sucursal y profesional → día y horario libre → datos), servicios, equipo, productos, Club y sucursales.
    Lee el sistema por window.BC_API (sal-a) y RAVE_API (núcleo). La tarjeta del Club (#mitarjeta) es la del núcleo. */
-function salTurneroDoc(inj){const logo=typeof LOGO_MENU!=='undefined'?LOGO_MENU:'';return SAL_TURNERO_HTML.split('__LOGO__').join(logo).replace('<body>','<body>'+(inj||''));}
+function salTurneroDoc(inj){const logo=typeof LOGO_MENU!=='undefined'?LOGO_MENU:'';let H=SAL_TURNERO_HTML.split('con quién te cortás').join('con quién te atendés').split("b.name.split(' ')[0]").join("(/^(Dra?|Lic|Od|Klg[oa])\\./.test(b.name)?b.name.split(' ')[0]+' '+b.name.split(' ').pop():b.name.split(' ')[0])");
+ try{const P=window.BCR&&BCR.RP&&BCR.RP();if(P&&window.bcRub&&bcRub()!=='barberia')H=H.split('✂').join(P.ico||'★').split('Hola Mi Barbería!').join('Hola '+(S.tenant&&S.tenant.name||P.ten)+'!');}catch(e){}
+ return H.split('__LOGO__').join(logo).replace('<body>','<body>'+(inj||''));}
 if(typeof isSaludBuild==='function'&&isSaludBuild()&&typeof buildPubDoc==='function'){const _bp=buildPubDoc;
  buildPubDoc=function(){const h=_bp.apply(this,arguments);if(/^#(mitarjeta|tarjeta|sello=)/.test(location.hash||''))return h;
   const k=/<script>window\.__QS=[\s\S]*?<\/script><link rel="canonical" href="[^"]*">/.exec(h);return salTurneroDoc(k?k[0]:'');};
